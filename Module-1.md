@@ -61,6 +61,16 @@ Thus the order of priority for configuration levels is: local, global, system. T
 
 ### Writing a value
  
-`git config **--global user.email** "your_email@example.com"`
+`git config --global user.email "your_email@example.com"`
 
 This example writes the value your_email@example.com to the configuration name user.email. It uses the **--global** flag so this value is set for the current operating system user.
+
+## Git Repository
+
+Repositories in Git contain a collection of files of various different versions of a Project. These files are imported from the repository into the local server of the user for further updations and modifications in the content of the file. A VCS or the version control systems is used to create these versions and store them in a specific place termed a repository. The process of copying the content from an existing Git Repository with the help of various Git Tools is termed cloning.
+
+Once the cloning process is done, the user gets the complete repository on his local machine. Git by default assumes the work to be done on the repository is as a user, once the cloning is done. Users can also create a new repository or delete an existing repository. To delete a repository, the simpler way is to just delete the folder containing the repository. Repositories can be divided into two types based on the usage on a server. These are:
+
+**Bare Repositories:** These repositories are used to share the changes that are done by different developers. A user is not allowed to modify this repository or create a new version for this repository based on the modifications done.
+
+**Non-bare Repositories:** Non-bare repositories are user-friendly and hence allow the user to create new modifications of files and also create new versions for the repositories. The cloning process by default creates a non-bare repository if any parameter is not specified during the clone operation.

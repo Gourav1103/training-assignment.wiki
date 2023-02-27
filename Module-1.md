@@ -8,26 +8,26 @@ Git is an open-source distributed version control system. It is designed to hand
 ## Features of Git
 ![image](https://user-images.githubusercontent.com/98448110/221163171-3e4bf001-26cd-4d92-bded-dba1d7455fc3.png)
 
-* ### Open Source
+*  **Open Source**
   Git is an open-source tool. It is released under the GPL (General Public License) license.
 
-* ### Scalable
+* **Scalable**
   Git is scalable, which means when the number of users increases, the Git can easily handle such situations.
 
-* ### Distributed
+* **Distributed**
   One of Git's great features is that it is distributed. Distributed means that instead of switching the project to another 
   machine, we can create a "clone" of the entire repository. Also, instead of just having one central repository that you send 
   changes to, every user has their own repository that contains the entire commit history of the project.
   
 ![image](https://user-images.githubusercontent.com/98448110/221165294-a9d1c96d-2c4f-45ff-bf09-f69e0db87b2c.png)
 
-* ### Security
+* **Security**
   Git is secure. It uses the SHA1 (Secure Hash Function) to name and identify objects within its repository. Files and commits 
   are checked and retrieved by its checksum at the time of checkout. It stores its history in such a way that the ID of 
   particular commits depends upon the complete development history leading up to that commit. Once it is published, one cannot 
   make changes to its old version.
 
-* ### Speed
+* **Speed**
   Git is very fast, so it can complete all the tasks in a while. Most of the git operations are done on the local repository, 
   so it provides a huge speed. Also, a centralized version control system continually communicates with a server somewhere.
   
@@ -59,7 +59,7 @@ System-level configuration is applied across an entire machine. This covers all 
 Thus the order of priority for configuration levels is: local, global, system. This means when looking for a configuration value, Git will start at the local level and bubble up to the system level.
  
 
-### Writing a value
+ **Writing a value**
  
 `git config --global user.email "your_email@example.com"`
 
@@ -75,11 +75,11 @@ Once the cloning process is done, the user gets the complete repository on his l
 
 **Non-bare Repositories:** Non-bare repositories are user-friendly and hence allow the user to create new modifications of files and also create new versions for the repositories. The cloning process by default creates a non-bare repository if any parameter is not specified during the clone operation.
 
-## commit
+## Commit
 
 The git commit command captures a snapshot of the project's currently staged changes. Committed snapshots can be thought of as “safe” versions of a project—Git will never change them unless you explicitly ask it to. Prior to the execution of git commit, The git add command is used to promote or 'stage' changes to the project that will be stored in a commit. These two commands git commit and git add are two of the most frequently used.
 
-### Command options
+**Command options**
 
 `git commit`
 
@@ -182,3 +182,23 @@ Ignored files are usually build artifacts and machine generated files that can b
 * personal IDE config files, such as `.idea/workspace.xml`
 
 Ignored files are tracked in a special file named `.gitignore` that is checked in at the root of your repository. There is no explicit git ignore command: instead the `.gitignore` file must be edited and committed by hand when you have new files that you wish to ignore. `.gitignore` files contain patterns that are matched against file names in your repository to determine whether or not they should be ignored.
+
+### .gitignore patterns
+
+.gitignore uses globbing patterns to match against file names. You can construct your patterns using various symbols:
+
+`**/logs` : You can prepend a pattern with a double asterisk to match directories anywhere in the repository.
+
+`**/logs/debug.log` : You can also use a double asterisk to match files based on their name and the name of their parent directory.
+
+`*.log` : An asterisk is a wildcard that matches zero or more characters.
+
+`*.log`
+`!important.log`  : Prepending an exclamation mark to a pattern negates it. If a file matches a pattern, but also matches a negating pattern defined later in the file, it will not be ignored.
+
+`/debug.log` : Prepending a slash matches files only in the repository root.
+
+`debug?.log ` : A question mark matches exactly one character.
+
+etc..
+

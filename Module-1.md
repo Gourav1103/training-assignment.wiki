@@ -79,6 +79,9 @@ Once the cloning process is done, the user gets the complete repository on his l
 
 The git commit command captures a snapshot of the project's currently staged changes. Committed snapshots can be thought of as “safe” versions of a project—Git will never change them unless you explicitly ask it to. Prior to the execution of git commit, The git add command is used to promote or 'stage' changes to the project that will be stored in a commit. These two commands git commit and git add are two of the most frequently used.
 
+  ![2023-02-27 (2)](https://user-images.githubusercontent.com/98448110/221489393-44371e75-dc6e-4920-9a08-1cb0a0c90fa9.png)
+
+
 **Command options**
 
 `git commit`
@@ -202,3 +205,65 @@ Ignored files are tracked in a special file named `.gitignore` that is checked i
 
 etc..
 
+
+## Diffing
+
+Diffing is a function that takes two input data sets and outputs the changes between them. `git diff `is a multi-use Git command that when executed runs a diff function on Git data sources. These data sources can be commits, branches, files and more. This document will discuss common invocations of `git diff` and diffing work flow patterns. The git diff command is often used along with `git status` and `git log` to analyze the current state of a Git repo.
+
+
+**Reading diffs: outputs**
+
+The following examples will be executed in a simple repo. The repo is created with the commands below:
+
+  ![2023-02-27](https://user-images.githubusercontent.com/98448110/221485964-41e3f205-a0ed-41f4-9928-29d247246bc0.png)
+
+
+If we execute git diff at this point, there will be no output. This is expected behavior as there are no changes in the repo to diff. Once the repo is created and we've added the diff_tests.txt file, we can change the contents of the file to start experimenting with diff output.
+
+  ![2023-02-27 (1)](https://user-images.githubusercontent.com/98448110/221486406-eace2870-9651-4049-b786-575e0f51634c.png)
+
+
+Executing this command will change the content of the diff_tests.txt file. Once modified, we can view a diff and analyze the output. Now executing git diff will produce the following output:
+
+ ![2023-02-27 (1)](https://user-images.githubusercontent.com/98448110/221486659-5845b1c6-f76b-4571-bbf7-36b63279b16a.png)
+
+
+## Branching
+
+Branching is a feature available in most modern version control systems. Branching in other VCS's can be an expensive operation in both time and disk space. In Git, branches are a part of your everyday development process. Git branches are effectively a pointer to a snapshot of your changes. When you want to add a new feature or fix a bug—no matter how big or how small—you spawn a new branch to encapsulate your changes. This makes it harder for unstable code to get merged into the main code base, and it gives you the chance to clean up your future's history before merging it into the main branch.
+
+ ![image](https://user-images.githubusercontent.com/98448110/221491153-45f81d82-1ff8-4b3a-9588-8ef4d49ccb1f.png)
+
+
+The diagram above visualizes a repository with two isolated lines of development, one for a little feature, and one for a longer-running feature. By developing them in branches, it’s not only possible to work on both of them in parallel, but it also keeps the main branch free from questionable code.
+
+
+**Command Options**
+
+`git branch`
+
+List all of the branches in your repository. This is synonymous with git branch --list.
+
+`git branch <branch>`
+
+Create a new branch called ＜branch＞. This does not check out the new branch.
+
+`git branch -d <branch>`
+
+Delete the specified branch. This is a “safe” operation in that Git prevents you from deleting the branch if it has unmerged changes.
+
+`git branch -D <branch>`
+
+Force delete the specified branch, even if it has unmerged changes. This is the command to use if you want to permanently throw away all of the commits associated with a particular line of development.
+
+`git branch -m <branch>`
+
+Rename the current branch to ＜branch＞.
+
+`git branch -a`
+
+List all remote branches. 
+
+## Git Reset
+
+The `git reset` command is a complex and versatile tool for undoing changes. It has three primary forms of invocation. These forms correspond to command line arguments --soft, --mixed, --hard. The three arguments each correspond to Git's three internal state management mechanism's, The Commit Tree (HEAD), The Staging Index, and The Working Directory.

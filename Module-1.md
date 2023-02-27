@@ -74,3 +74,111 @@ Once the cloning process is done, the user gets the complete repository on his l
 **Bare Repositories:** These repositories are used to share the changes that are done by different developers. A user is not allowed to modify this repository or create a new version for this repository based on the modifications done.
 
 **Non-bare Repositories:** Non-bare repositories are user-friendly and hence allow the user to create new modifications of files and also create new versions for the repositories. The cloning process by default creates a non-bare repository if any parameter is not specified during the clone operation.
+
+## commit
+
+The git commit command captures a snapshot of the project's currently staged changes. Committed snapshots can be thought of as “safe” versions of a project—Git will never change them unless you explicitly ask it to. Prior to the execution of git commit, The git add command is used to promote or 'stage' changes to the project that will be stored in a commit. These two commands git commit and git add are two of the most frequently used.
+
+### Command options
+
+`git commit`
+
+Commit the staged snapshot. This will launch a text editor prompting you for a commit message. After you’ve entered a message, save the file and close the editor to create the actual commit.
+
+`git commit -a`
+
+Commit a snapshot of all changes in the working directory. This only includes modifications to tracked files (those that have been added with git add at some point in their history).
+
+`git commit -m "commit message"`
+
+A shortcut command that immediately creates a commit with a passed commit message. By default, git commit will open up the locally configured text editor, and prompt for a commit message to be entered. Passing the -m option will forgo the text editor prompt in-favor of an inline message.
+
+`git commit -am "commit message"`
+
+A power user shortcut command that combines the -a and -m options. This combination immediately creates a commit of all the staged changes and takes an inline commit message.
+
+`git commit --amend`
+
+This option adds another level of functionality to the commit command. Passing this option will modify the last commit. Instead of creating a new commit, staged changes will be added to the previous commit. This command will open up the system's configured text editor and prompt to change the previously specified commit message.
+
+
+## Git Life Cycle
+
+![image](https://user-images.githubusercontent.com/98448110/221471989-2476edfe-6731-4f82-a314-f25eaffe3b54.png)
+
+In **Step – 1**, We first clone any of the code residing in the remote repository to make our own local repository.
+
+In **Step-2**, we edit the files that we have cloned in our local repository and make the necessary changes in it.
+
+In **Step-3**, we commit our changes by first adding them to our staging area and committing them with a commit message.
+
+In **Step – 4** and **Step-5** we first check whether there are any of the changes done in the remote repository by some other users and we first pull that changes.
+
+If there are no changes we directly proceed with **Step – 6** in which we push our changes to the remote repository and we are done with our work.
+
+
+When a directory is made a git repository, there are mainly 3 states which make the essence of Git Version Control System. The three states are – 
+
+* Working Directory
+* Staging Area
+* Git Directory
+
+
+
+**1. Working Directory** 
+
+Whenever we want to initialize our local project directory to make it a git repository, we use the git init command. After this command, git becomes aware of the files in the project although it doesn’t track the files yet. The files are further tracked in the staging area. 
+
+`git init`
+
+
+**2. Staging Area**
+ 
+Now, to track the different versions of our files we use the command git add. We can term a staging area as a place where different versions of our files are stored. git add command copies the version of your file from your working directory to the staging area. We can, however, choose which files we need to add to the staging area because in our working directory there are some files that we don’t want to get tracked, examples include node modules, env files, temporary files, etc. 
+
+// to specify which file to add to the staging area
+
+`git add <filename>  `
+
+// to add all files of the working directory to the staging area
+
+`git add . ` 
+
+
+**3. Git Directory**
+
+Now since we have all the files that are to be tracked and are ready in the staging area, we are ready to commit our files using the git commit command. Commit helps us in keeping the track of the metadata of the files in our staging area. We specify every commit with a message which tells what the commit is about. Git preserves the information or the metadata of the files that were committed in a Git Directory which helps Git in tracking files and basically it preserves the photocopy of the committed files. Commit also stores the name of the author who did the commit, files that are committed, and the date at which they are committed along with the commit message.
+
+`git commit -m <Commit Message>`
+
+
+## File Status Life Cycle
+
+![image](https://user-images.githubusercontent.com/98448110/221473551-73e87dd3-3402-49b5-9a10-41b588caf14d.png)
+
+
+## .gitignore
+
+Git sees every file in your working copy as one of three things:
+
+**tracked** - a file which has been previously staged or committed.
+
+**untracked** - a file which has not been staged or committed.
+
+**ignored** - a file which Git has been explicitly told to ignore.
+
+Ignored files are usually build artifacts and machine generated files that can be derived from your repository source or should otherwise not be committed. Some common examples are:
+
+* dependency caches, such as the contents of `/node_modules` or` /packages`
+
+* compiled code, such as `.o`, `.pyc`, and `.class` files
+
+* build output directories, such as `/bin`, `/out`, or `/target`
+
+* files generated at runtime, such as `.log`, `.lock`, or `.tmp`
+
+* hidden system files, such as `.DS_Store` or `Thumbs.db`
+
+* personal IDE config files, such as `.idea/workspace.xml`
+
+Ignored files are tracked in a special file named `.gitignore` that is checked in at the root of your repository. There is no explicit git ignore command: instead the `.gitignore` file must be edited and committed by hand when you have new files that you wish to ignore. `.gitignore` files contain patterns that are matched against file names in your repository to determine whether or not they should be ignored.

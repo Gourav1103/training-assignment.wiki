@@ -403,10 +403,10 @@ Here are some of the key commands and concepts related to remotes in Git:
 
 `git remote add`: This command adds a new remote to your local repository. You need to specify the name of the remote and its URL, like this:
 
-`git remote add origin https://github.com/myusername/myproject.git`
+`git remote add origin https://github.com/Gourav1103/Messaging-App.git`
 
 This command adds a new remote named "origin" that points to the Git repository located at 
-https://github.com/myusername/myproject.git.
+https://github.com/Gourav1103/Messaging-App.git.
 
 `git push`: This command sends your local changes to the remote repository. You need to specify the remote name and the name of the branch you want to push, like this:
 
@@ -428,5 +428,5 @@ This command pulls the changes in the remote "master" branch to your local branc
 
 This command fetches the changes in the remote "master" branch, but does not merge them into your local branch.
 
-`git clone`: This command creates a new copy of the remote repository on your local machine. You need to specify the URL of the remote repository, like this: https://github.com/myusername/myproject.git
+`git clone`: This command creates a new copy of the remote repository on your local machine. You need to specify the URL of the remote repository, like this: https://github.com/Gourav1103/Messaging-App.git
 

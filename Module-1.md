@@ -317,7 +317,9 @@ When you run this command, Git applies the changes made in the specified commit 
 
 Cherry-picking is often used when you need to apply a bug fix or a specific feature to a different branch. For example, suppose you have a feature branch where you've made some changes, and you need to apply a specific commit from that branch to the production branch. You can use cherry-picking to apply the specific commit to the production branch, without merging the entire feature branch.
 
-  ![image](https://user-images.githubusercontent.com/98448110/221855457-29b0f725-1910-4b0f-a254-2dbf3c0df0c2.png)
+  
+ ![image](https://user-images.githubusercontent.com/98448110/221856361-67b2720e-b111-4926-8554-8bce7a8d77a7.png)
+
 
 
 It's important to note that cherry-picking can result in conflicts if the changes made in the specified commit conflict with other changes in the repository. In such cases, you may need to manually resolve the conflicts before committing the cherry-pick.
@@ -325,7 +327,25 @@ It's important to note that cherry-picking can result in conflicts if the change
 Overall, cherry-picking is a useful feature in Git that allows you to selectively apply changes from one branch to another, without merging the entire branch. It's a powerful tool for managing complex workflows and collaborating effectively with other developers.
 
 
+## Merge Conflict
 
+
+A merge conflict in Git occurs when there are conflicting changes made to the same file or the same lines of code in different branches. Git is unable to automatically determine which version of the code to keep, so it prompts the user to manually resolve the conflict.
+
+Merge conflicts can happen in several scenarios, but the most common one is when you attempt to merge two branches that have changes made to the same lines of code. When Git detects that there are conflicting changes, it will pause the merge process and notify you of the conflict. You will need to manually resolve the conflict by editing the code in question and choosing which changes to keep and which to discard.
+
+When a merge conflict occurs, Git will mark the conflicting sections of the code with special markers. For example, if two branches have made different changes to the same line of code, Git will mark the line with "<<<<<<" to indicate the start of the conflicting section, and ">>>>>>" to indicate the end of the section. You will need to manually edit the code between these markers to resolve the conflict.
+
+Once you have resolved the conflict, you need to stage the changes using the `git add `command and then commit the changes using the git commit command. Git will then complete the merge process and create a new merge commit that incorporates the changes from both branches.
+
+
+ ![image](https://user-images.githubusercontent.com/98448110/221858395-c7880c45-80ec-447a-9b82-e7227c8e15dd.png)
+
+
+It's important to note that merge conflicts can be time-consuming to resolve, especially if there are many conflicting changes or multiple developers working on the same codebase. However, they are an essential part of Git's collaborative workflow and help ensure that conflicting changes are resolved in a controlled and transparent manner.
+
+
+## Stashing in Git
 
 
 

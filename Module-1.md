@@ -267,3 +267,67 @@ List all remote branches.
 ## Git Reset
 
 The `git reset` command is a complex and versatile tool for undoing changes. It has three primary forms of invocation. These forms correspond to command line arguments --soft, --mixed, --hard. The three arguments each correspond to Git's three internal state management mechanism's, The Commit Tree (HEAD), The Staging Index, and The Working Directory.
+
+`git reset --soft <commit>`: This form moves the branch pointer to the specified commit, but leaves the changes in the working directory and staging area unchanged. This is useful if you want to "undo" a commit, but keep the changes in your working directory.
+
+`git reset --mixed <commit>`: This form moves the branch pointer to the specified commit and updates the staging area to match, but leaves the changes in the working directory unchanged. This is useful if you want to "undo" a commit and discard any changes that were staged, but keep the changes in your working directory.
+
+`git reset --hard <commit>`: This form moves the branch pointer to the specified commit and updates both the staging area and the working directory to match, discarding any changes that were made after that point. This is useful if you want to completely remove any changes made after a certain point.
+
+It's important to note that using git reset can permanently delete data, so it should be used with caution. It's recommended that you create a backup or commit a snapshot of your changes before using git reset.
+
+
+
+## Git Revert
+
+In Git, "revert" is a command that allows you to create a new commit that undoes the changes made by a previous commit. The git revert command creates a new commit with the opposite changes of a specified commit, effectively "undoing" the changes made in that commit.
+
+The syntax of the git revert command is as follows:
+
+`git revert <commit>`
+
+where <commit> is the SHA-1 hash of the commit you want to revert.
+
+When you run `git revert`, Git creates a new commit that has the opposite changes of the specified commit, effectively undoing the changes made in that commit. This new commit is added to the branch history, and the branch pointer is moved to the new commit.
+
+Unlike `git reset`, `git revert` does not delete any commit history. Instead, it creates a new commit that undoes the changes made by the specified commit, so you can view the history of both the original commit and the revert commit.
+
+It's important to note that git revert does not modify the history of the branch. Instead, it creates a new commit that undoes the changes made in the specified commit, so you can view the history of both the original commit and the revert commit.
+
+The git revert command is useful when you want to undo the changes made by a specific commit, while still preserving the commit history. It's recommended that you create a backup or commit a snapshot of your changes before using git revert.
+
+
+## Cherry Picking
+
+In Git, "cherry-picking" is a feature that allows you to apply a single commit from one branch to another. This is useful when you want to apply a specific change from one branch to another, without merging the entire branch.
+
+The git cherry-pick command takes a commit hash as an argument and applies the changes made in that commit to the current branch. Here's the basic syntax:
+
+`git cherry-pick <commit-hash>`
+
+When you run this command, Git applies the changes made in the specified commit to the current branch, creating a new commit that incorporates those changes.
+
+In this command, you need to replace <commit-hash> with the hash of the commit that you want to cherry-pick. You can find the commit hash using the git log command.
+
+For example, let's say you have a branch named feature-branch, and you want to cherry-pick a specific commit with hash abc123 from that branch to your current branch. Here's how you would do it:
+
+`git cherry-pick abc123`
+
+When you run this command, Git applies the changes made in the specified commit to your current branch, creating a new commit that incorporates those changes.
+
+Cherry-picking is often used when you need to apply a bug fix or a specific feature to a different branch. For example, suppose you have a feature branch where you've made some changes, and you need to apply a specific commit from that branch to the production branch. You can use cherry-picking to apply the specific commit to the production branch, without merging the entire feature branch.
+
+  ![image](https://user-images.githubusercontent.com/98448110/221855457-29b0f725-1910-4b0f-a254-2dbf3c0df0c2.png)
+
+
+It's important to note that cherry-picking can result in conflicts if the changes made in the specified commit conflict with other changes in the repository. In such cases, you may need to manually resolve the conflicts before committing the cherry-pick.
+
+Overall, cherry-picking is a useful feature in Git that allows you to selectively apply changes from one branch to another, without merging the entire branch. It's a powerful tool for managing complex workflows and collaborating effectively with other developers.
+
+
+
+
+
+
+
+

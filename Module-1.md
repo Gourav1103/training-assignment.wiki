@@ -262,7 +262,18 @@ Rename the current branch to ＜branch＞.
 
 `git branch -a`
 
-List all remote branches. 
+Merge the changes from the new branch into the original branch using the git merge command:
+
+`git merge <branch-name>`
+
+When you merge a branch, Git attempts to combine the changes from the specified branch into the current branch. If there are any conflicts, you may need to manually resolve them before committing the merge.
+
+
+ ![image](https://user-images.githubusercontent.com/98448110/221861995-a1d7bd72-1f5e-43a6-85e5-341bd55deaaa.png)
+
+
+Git also provides a number of advanced branching features, such as rebasing, cherry-picking, and merging strategies, that allow you to manage complex branching workflows. With Git's powerful branching capabilities, you can easily manage multiple lines of development and collaborate effectively with other developers.
+
 
 ## Git Reset
 
@@ -348,6 +359,38 @@ It's important to note that merge conflicts can be time-consuming to resolve, es
 ## Stashing in Git
 
 
+In Git, "stashing" refers to the process of temporarily saving changes in your working directory without committing them, so that you can switch to a different branch or work on a different task. This is useful when you need to switch to a different branch or work on a different task without committing your changes yet.
+
+Here are the basic commands for stashing in Git:
+
+**git stash save**: This command saves your changes to a new stash and reverts your working directory to the last commit. You can include a message to describe the changes you're stashing, like this:
+
+`git stash save "my work in progress"`
+
+
+**git stash list**: This command lists all of your stashes, along with their message and the date they were created.
+
+
+**git stash apply**: This command applies the most recent stash to your working directory, leaving the stash intact. If you have multiple stashes, you can specify which stash to apply by including its index, like this:
+
+`git stash apply stash@{2}`
+
+
+**git stash pop**: This command applies the most recent stash to your working directory and removes the stash from the stash list.
+
+
+git stash drop: This command deletes a stash from the stash list. You can specify which stash to delete by including its index, like this:
+
+
+`git stash drop stash@{2}`
+
+
+
+**git stash branch**: This command creates a new branch and applies the most recent stash to that branch. This is useful when you want to work on your stashed changes in a separate branch, like this:
+
+`git stash branch new-branch`
+
+Stashing is a useful feature in Git that allows you to save changes temporarily and switch between tasks or branches without committing your changes yet. It's a powerful tool for managing complex workflows and collaborating effectively with other developers.
 
 
 

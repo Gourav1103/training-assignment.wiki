@@ -291,7 +291,7 @@ It's important to note that using git reset can permanently delete data, so it s
 
 ## Git Revert
 
-In Git, "revert" is a command that allows you to create a new commit that undoes the changes made by a previous commit. The git revert command creates a new commit with the opposite changes of a specified commit, effectively "undoing" the changes made in that commit.
+Git "revert" is a command that allows you to create a new commit that undoes the changes made by a previous commit. The git revert command creates a new commit with the opposite changes of a specified commit, effectively "undoing" the changes made in that commit.
 
 The syntax of the git revert command is as follows:
 
@@ -303,14 +303,14 @@ When you run `git revert`, Git creates a new commit that has the opposite change
 
 Unlike `git reset`, `git revert` does not delete any commit history. Instead, it creates a new commit that undoes the changes made by the specified commit, so you can view the history of both the original commit and the revert commit.
 
-It's important to note that git revert does not modify the history of the branch. Instead, it creates a new commit that undoes the changes made in the specified commit, so you can view the history of both the original commit and the revert commit.
+Git revert does not modify the history of the branch. Instead, it creates a new commit that undoes the changes made in the specified commit, so you can view the history of both the original commit and the revert commit.
 
 The git revert command is useful when you want to undo the changes made by a specific commit, while still preserving the commit history. It's recommended that you create a backup or commit a snapshot of your changes before using git revert.
 
 
 ## Cherry Picking
 
-In Git, "cherry-picking" is a feature that allows you to apply a single commit from one branch to another. This is useful when you want to apply a specific change from one branch to another, without merging the entire branch.
+ **Cherry-picking** is a feature that allows you to apply a single commit from one branch to another. This is useful when you want to apply a specific change from one branch to another, without merging the entire branch.
 
 The git cherry-pick command takes a commit hash as an argument and applies the changes made in that commit to the current branch. Here's the basic syntax:
 
@@ -333,7 +333,7 @@ Cherry-picking is often used when you need to apply a bug fix or a specific feat
 
 
 
-It's important to note that cherry-picking can result in conflicts if the changes made in the specified commit conflict with other changes in the repository. In such cases, you may need to manually resolve the conflicts before committing the cherry-pick.
+**cherry-picking** can result in conflicts if the changes made in the specified commit conflict with other changes in the repository. In such cases, you may need to manually resolve the conflicts before committing the cherry-pick.
 
 Overall, cherry-picking is a useful feature in Git that allows you to selectively apply changes from one branch to another, without merging the entire branch. It's a powerful tool for managing complex workflows and collaborating effectively with other developers.
 
@@ -353,13 +353,13 @@ Once you have resolved the conflict, you need to stage the changes using the `gi
  ![image](https://user-images.githubusercontent.com/98448110/221858395-c7880c45-80ec-447a-9b82-e7227c8e15dd.png)
 
 
-It's important to note that merge conflicts can be time-consuming to resolve, especially if there are many conflicting changes or multiple developers working on the same codebase. However, they are an essential part of Git's collaborative workflow and help ensure that conflicting changes are resolved in a controlled and transparent manner.
+The merge conflicts can be time-consuming to resolve, especially if there are many conflicting changes or multiple developers working on the same codebase. However, they are an essential part of Git's collaborative workflow and help ensure that conflicting changes are resolved in a controlled and transparent manner.
 
 
 ## Stashing in Git
 
 
-In Git, "stashing" refers to the process of temporarily saving changes in your working directory without committing them, so that you can switch to a different branch or work on a different task. This is useful when you need to switch to a different branch or work on a different task without committing your changes yet.
+**stashing** refers to the process of temporarily saving changes in your working directory without committing them, so that you can switch to a different branch or work on a different task. This is useful when you need to switch to a different branch or work on a different task without committing your changes yet.
 
 Here are the basic commands for stashing in Git:
 
@@ -395,7 +395,7 @@ Stashing is a useful feature in Git that allows you to save changes temporarily 
 
 ## Remote
 
-In Git, a "remote" refers to a shared repository that is hosted on a different server or location than your local repository. The remote repository contains a copy of the same codebase as your local repository, and allows multiple developers to collaborate on the same project.
+ A "remote" refers to a shared repository that is hosted on a different server or location than your local repository. The remote repository contains a copy of the same codebase as your local repository, and allows multiple developers to collaborate on the same project.
 
 Here are some of the key commands and concepts related to remotes in Git:
 
@@ -429,4 +429,27 @@ This command pulls the changes in the remote "master" branch to your local branc
 This command fetches the changes in the remote "master" branch, but does not merge them into your local branch.
 
 `git clone`: This command creates a new copy of the remote repository on your local machine. You need to specify the URL of the remote repository, like this: https://github.com/Gourav1103/Messaging-App.git
+
+
+
+
+
+## Pull and Push  in Git
+
+
+In Git, "pull" and "push" are two important commands used to synchronize changes between a local and remote repository. Here is an explanation of each:
+
+"Pull": This command is used to retrieve changes from a remote repository and merge them into a local repository. When you use the "pull" command, Git will fetch the changes made to the remote repository and then merge them into the local repository. If there are any conflicts between the changes made in the remote and local repositories, Git will prompt you to resolve them before completing the merge.
+Here is an example of how to use the "pull" command:
+
+`git pull origin main`
+
+This command will pull changes from the "main" branch of the "origin" remote repository and merge them into the current local branch.
+
+"Push": This command is used to upload local changes to a remote repository. When you use the "push" command, Git will send the changes made to the local repository to the remote repository. It's important to note that you can only push changes to a remote repository if you have write access to it.
+Here is an example of how to use the "push" command:
+
+`git push origin main`
+
+This command will send the changes made in the local repository to the "main" branch of the "origin" remote repository.
 

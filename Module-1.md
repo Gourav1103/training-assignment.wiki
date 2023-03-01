@@ -359,7 +359,7 @@ The merge conflicts can be time-consuming to resolve, especially if there are ma
 ## Stashing in Git
 
 
-**stashing** refers to the process of temporarily saving changes in your working directory without committing them, so that you can switch to a different branch or work on a different task. This is useful when you need to switch to a different branch or work on a different task without committing your changes yet.
+**Stashing** refers to the process of temporarily saving changes in your working directory without committing them, so that you can switch to a different branch or work on a different task. This is useful when you need to switch to a different branch or work on a different task without committing your changes yet.
 
 Here are the basic commands for stashing in Git:
 

@@ -47,3 +47,28 @@ To create an object of Main, specify the class name, followed by the object name
  `}`
 
 `}`
+
+
+**Multiple Objects**
+
+You can create multiple objects of one class:
+
+`class Main{`
+
+`int price = 100;`
+
+`public static void main(String args[]){`
+
+`Main main1=new Main();`
+
+`Main main2=new Main();`
+
+`Main main3=new Main();`
+
+`Main main4=new Main();`
+
+`}`
+
+`}`
+
+

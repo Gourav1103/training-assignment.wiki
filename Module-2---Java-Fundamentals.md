@@ -329,31 +329,31 @@ In Java, Switch statements are similar to if-else-if statements. The switch stat
  
  The syntax to use the switch statement is given below.
  
-`switch (expression) {`
+   `switch (expression) {`
     
-  `case value_1:`
+   `case value_1:`
         
-     `// statements_1;`
+   `// statements_1;`
         
-      `break;`
+   `break;`
     
    `case value_2:`
         
-     `// statements_2;`
+   `// statements_2;`
       
-     `break;`
+   `break;`
     
-     `.....`
+   `.....`
     
-     `.....`
+   `.....`
     
-     `default:`
+   `default:`
         
-     `// default_statements;`
+   `// default_statements;`
      
-     `break;`
+   `break;`
 
-`}`
+   `}`
 
 
 **Loop Statements**
@@ -399,13 +399,13 @@ In Java, Switch statements are similar to if-else-if statements. The switch stat
       
       ` do`
 
-        `{`
+      `{`
 
-        `statements..`
+      `statements..`
 
-        `}`
+      `}`
 
-        `while (condition);`
+      `while (condition);`
 
 
 ## Operators
@@ -536,3 +536,26 @@ Customized Exception Handling: Java exception handling is managed via five keywo
 `finally {  // block of code to be executed after try block ends `
 
 `}`
+
+
+### **try block with resources**
+
+ In Java, the Try-with-resources statement is a try statement that declares one or more resources in it. A resource is an object that must be closed once your program is done using it. For example, a File resource or a Socket connection resource.  The try-with-resources statement ensures that each resource is closed at the end of the statement execution. If we don’t close the resources, it may constitute a resource leak and also the program could exhaust the resources available to it. 
+
+You can pass any object as a resource that implements java.lang.AutoCloseable, which includes all objects which implement java.io.Closeable.
+
+By this, now we don’t need to add an extra finally block for just passing the closing statements of the resources. The resources will be closed as soon as the try-catch block is executed.
+
+**Syntax: Try-with-resources**
+ 
+ `try(declare resources here) {`
+
+ `// use resources`
+
+ `}`
+
+ `catch(FileNotFoundException e) {`
+
+ `// exception handling`
+
+ `}`

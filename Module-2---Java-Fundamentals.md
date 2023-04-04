@@ -251,6 +251,85 @@ Access modifiers are an important part of a declaration that can be accessed out
 * **Private:** Prevents a variable, method, or constructor from being accessed only from within the class in which it is declared.
 * **Default:** The default access occurs when none of the above access specifiers are specified. In such a case, the member is accessible within the package but not without the Java package.
 
+## Control Statements
+ 
+Java compiler executes the code from top to bottom. The statements in the code are executed according to the order in which they appear. However, Java provides statements that can be used to control the flow of Java code. Such statements are called control flow statements. It is one of the fundamental features of Java, which provides a smooth flow of program.
+
+Java provides three types of control flow statements.
+
+1. Decision Making statements
+ * if statements
+ * switch statement
+2. Loop statements
+ * do while loop
+ * while loop
+ * for loop
+ * for-each loop
+3. Jump statements
+ * break statement
+ * continue statement
+
+**Decision-Making statements:**
+As the name suggests, decision-making statements decide which statement to execute and when. Decision-making statements evaluate the Boolean expression and control the program flow depending upon the result of the condition provided. There are two types of decision-making statements in Java, i.e., If statement and switch statement.
+
+**1) If Statement:**
+In Java, the "if" statement is used to evaluate a condition. The control of the program is diverted depending upon the specific condition. The condition of the If statement gives a Boolean value, either true or false. In Java, there are four types of if-statements given below.
+
+  1. Simple if statement
+  2. if-else statement
+  3. if-else-if ladder
+  4. Nested if-statement
+
+  * if-else statement
+    The if-else statement is an extension to the if-statement, which uses another block of code, i.e., else block. The else 
+    block is executed if the condition of the if-block is evaluated as false.
+    
+    Syntax:
+
+  ` if(condition) {    `
+
+   `statement 1; //executes when condition is true   `
+
+   `}  `
+
+   `else{  `
+
+   `statement 2; //executes when condition is false   `
+
+    `} `
+
+    
+  * if-else-if ladder:
+    The if-else-if statement contains the if-statement followed by multiple else-if statements. In other words, we can say that 
+    it is the chain of if-else statements that create a decision tree where the program may enter in the block of code where 
+    the condition is true. We can also define an else statement at the end of the chain. 
+    
+    **Syntax of if-else-if statement is given below.**
+
+    `if(condition 1) {    `
+
+    `statement 1; //executes when condition 1 is true   `
+
+     `}  `
+
+    `else if(condition 2) {  `
+
+    `statement 2; //executes when condition 2 is true   `
+    
+     `}  `
+    
+    `else {  `
+
+    `statement 2; //executes when all the conditions are false   `
+
+     `}  `
+    
+**2)Switch Statement:**
+In Java, Switch statements are similar to if-else-if statements. The switch statement contains multiple blocks of code called cases and a single case is executed based on the variable which is being switched. The switch statement is easier to use instead of if-else-if statements. It also enhances the readability of the program.
+ 
+ The syntax to use the switch statement is given below.
+ 
+
 
 ## Exception Handling
 
@@ -271,7 +350,6 @@ differences between Error and Exception that is as follows:
 
 * **Error**: An Error indicates a serious problem that a reasonable application should not try to catch.
 * **Exception**: Exception indicates conditions that a reasonable application might try to catch.
-
 
 Exception Hierarchy
 All exception and error types are subclasses of class Throwable, which is the base class of the hierarchy. One branch is headed by Exception. This class is used for exceptional conditions that user programs should catch. NullPointerException is an example of such an exception. Another branch, Error is used by the Java run-time system([JVM](https://www.geeksforgeeks.org/jvm-works-jvm-architecture/)) to indicate errors having to do with the run-time environment itself(JRE). StackOverflowError is an example of such an error.

@@ -401,12 +401,61 @@ In Java, Switch statements are similar to if-else-if statements. The switch stat
 
         `{`
 
-         `statements..`
+        `statements..`
 
-         `}`
+        `}`
 
-         `while (condition);`
+        `while (condition);`
 
+
+## Operators
+ 
+ Java provides many types of operators which can be used according to the need. They are classified based on the functionality 
+ they provide. Some of the types are:
+
+* **Arithmetic Operators**
+* **Unary Operators**
+* **Assignment Operator**
+* **Relational Operators**
+* **Logical Operators**
+* **Ternary Operator**
+* **Bitwise Operators**
+* **Shift Operators**
+* **instance of operator**
+
+ **1. Arithmetic Operators:** They are used to perform simple arithmetic operations on primitive data types. 
+
+   *: Multiplication
+   
+   **/** : Division
+   
+   **%** : Modulo
+   
+   **+** : Addition
+   
+   **–** : Subtraction
+
+
+ **2. Unary Operators:** Unary operators need only one operand. They are used to increment, decrement or negate a value. 
+   
+   **– : Unary minus**, used for negating the values.
+   
+   **+ : Unary plus**indicates the positive value (numbers are positive without this, however). It performs an automatic 
+         conversion to int when the type of its operand is the byte, char, or short. 
+   
+   **++ : Increment operator**, used for incrementing the value by 1. There are two varieties of increment operators. 
+     
+       * Post-Increment: Value is first used for computing the result and then incremented.
+     
+       * Pre-Increment: Value is incremented first, and then the result is computed.
+
+   **– – : Decrement operator**, used for decrementing the value by 1. There are two varieties of decrement operators. 
+     
+       * Post-decrement: Value is first used for computing the result and then decremented.
+     
+       * Pre-Decrement:** Value is decremented first, and then the result is computed.
+   
+   **! : Logical not operator**, used for inverting a boolean value. 
 
 
 

@@ -283,3 +283,26 @@ All exception and error types are subclasses of class Throwable, which is the ba
 ### How Programmer Handles an Exception?
 
 Customized Exception Handling: Java exception handling is managed via five keywords: **try**, **catch**, **throw**, **throws**, and **finally**. Briefly, here is how they work. Program statements that you think can raise exceptions are contained within a try block. If an exception occurs within the try block, it is thrown. Your code can catch this exception (using catch block) and handle it in some rational manner. System-generated exceptions are automatically thrown by the Java run-time system. To manually throw an exception, use the keyword throw. Any exception that is thrown out of a method must be specified as such by a throws clause. Any code that absolutely must be executed after a try block completes is put in a finally block.
+
+**How to Use the try-catch Clause?**
+
+`try {`
+
+    `// block of code to monitor for errors`
+
+    `// the code you think can raise an exception`
+
+`} catch (ExceptionType1 exOb) {`
+
+    `// exception handler for ExceptionType1`
+
+`} catch (ExceptionType2 exOb) {`
+    `// exception handler for ExceptionType2`
+
+`}`
+
+`// optional`
+
+`finally {  // block of code to be executed after try block ends `
+
+`}`

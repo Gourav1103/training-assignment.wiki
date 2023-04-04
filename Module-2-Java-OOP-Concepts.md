@@ -90,4 +90,35 @@ Example:
   Another way, it shows only essential things to the user and hides the internal details, for example, sending SMS where you 
   type the text and send the message. You don't know the internal processing about the message delivery.
 
+
+## Polymorphism
+
+ The word polymorphism means having many forms. In simple words, we can define polymorphism as the ability of a message to be 
+ displayed in more than one form. 
+
+**Real-life Illustration:** Polymorphism
+
+A person at the same time can have different characteristics. Like a man at the same time is a father, a husband, an employee. So the same person possesses different behavior in different situations. This is called polymorphism. 
+
+**Types of polymorphism**
+
+In Java polymorphism is mainly divided into two types: 
+
+* Compile-time Polymorphism
+* Runtime Polymorphism
+
+
+## Inheritance
+
+The capability of a class to derive properties and characteristics from another class is called Inheritance. Inheritance is one of the most important features of Object-Oriented Programming. 
+
+Inheritance is a feature or a process in which, new classes are created from the existing classes. The new class created is called “derived class” or “child class” and the existing class is known as the “base class” or “parent class”. The derived class now is said to be inherited from the base class.
+
+When we say derived class inherits the base class, it means, the derived class inherits all the properties of the base class, without changing the properties of base class and may add new features to its own. These new features in the derived class will not affect the base class. The derived class is the specialized class for the base class.
+
+* Sub Class: The class that inherits properties from another class is called Subclass or Derived Class. 
+* Super Class: The class whose properties are inherited by a subclass is called Base Class or Superclass.
+
+
+
  

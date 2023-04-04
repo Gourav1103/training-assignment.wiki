@@ -72,3 +72,22 @@ You can create multiple objects of one class:
 `}`
 
 
+## Encapsulation
+
+Encapsulation is a fundamental concept in object-oriented programming (OOP) that refers to the bundling of data and methods that operate on that data within a single unit, which is called a class in Java. Encapsulation is a way of hiding the implementation details of a class from outside access and only exposing a public interface that can be used to interact with the class.
+
+In Java, encapsulation is achieved by declaring the instance variables of a class as private, which means they can only be accessed within the class. To allow outside access to the instance variables, public methods called getters and setters are defined, which are used to retrieve and modify the values of the instance variables, respectively. By using getters and setters, the class can enforce its own data validation rules and ensure that its internal state remains consistent.
+
+Example:
+
+
+## Abstraction
+  
+  A class which is declared with the abstract keyword is known as an abstract class in Java. It can have abstract and non- 
+  abstract methods (method with the body).
+
+  Abstraction is a process of hiding the implementation details and showing only functionality to the user.
+  Another way, it shows only essential things to the user and hides the internal details, for example, sending SMS where you 
+  type the text and send the message. You don't know the internal processing about the message delivery.
+
+ 

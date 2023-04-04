@@ -329,6 +329,85 @@ In Java, Switch statements are similar to if-else-if statements. The switch stat
  
  The syntax to use the switch statement is given below.
  
+`switch (expression) {`
+    
+  `case value_1:`
+        
+     `// statements_1;`
+        
+      `break;`
+    
+   `case value_2:`
+        
+     `// statements_2;`
+      
+     `break;`
+    
+     `.....`
+    
+     `.....`
+    
+     `default:`
+        
+     `// default_statements;`
+     
+     `break;`
+
+`}`
+
+
+**Loop Statements**
+
+ Looping in programming languages is a feature which facilitates the execution of a set of instructions/functions repeatedly 
+ while some condition evaluates to true. Java provides three ways for executing the loops. While all the ways provide similar 
+ basic functionality, they differ in their syntax and condition checking time.
+
+ java provides Three types of Conditional statements this second  type is loop statement.
+ 
+*  **while loop:** A while loop is a control flow statement that allows code to be executed repeatedly based on a given Boolean 
+               condition. The while loop can be thought of as a repeating if statement.
+   
+   **Syntax:**
+    
+    `while (boolean condition)`
+
+    `{`
+
+     `loop statements...`
+
+    `}`   
+
+ * **for loop:** for loop provides a concise way of writing the loop structure. Unlike a while loop, a for statement consumes 
+                 the initialization, condition and increment/decrement in one line thereby providing a shorter, easy to debug 
+                 structure of looping. 
+      
+     **Syntax:**
+
+      `for (initialization condition; testing condition;increment/decrement)`
+
+      `{`
+
+       `statement(s)`
+
+      `}`
+
+
+ * **do while:** do while loop is similar to while loop with only difference that it checks for condition after executing the 
+                 statements, and therefore is an example of Exit Control Loop. 
+    
+     **Syntax:**
+      
+      ` do`
+
+        `{`
+
+         `statements..`
+
+         `}`
+
+         `while (condition);`
+
+
 
 
 ## Exception Handling

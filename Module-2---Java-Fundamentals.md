@@ -286,17 +286,17 @@ In Java, the "if" statement is used to evaluate a condition. The control of the 
     
     Syntax:
 
-  ` if(condition) {    `
+    ` if(condition) {    `
 
-   `statement 1; //executes when condition is true   `
+     `statement 1; //executes when condition is true   `
 
-   `}  `
+     `}  `
 
-   `else{  `
+     `else{  `
 
-   `statement 2; //executes when condition is false   `
+     `statement 2; //executes when condition is false   `
 
-    `} `
+      `} `
 
     
   * if-else-if ladder:
@@ -306,23 +306,23 @@ In Java, the "if" statement is used to evaluate a condition. The control of the 
     
     **Syntax of if-else-if statement is given below.**
 
-    `if(condition 1) {    `
+      `if(condition 1) {    `
 
-    `statement 1; //executes when condition 1 is true   `
+      `statement 1; //executes when condition 1 is true   `
 
-     `}  `
+       `}  `
 
-    `else if(condition 2) {  `
+      `else if(condition 2) {  `
 
-    `statement 2; //executes when condition 2 is true   `
+      `statement 2; //executes when condition 2 is true   `
     
-     `}  `
+       `}  `
     
-    `else {  `
+      `else {  `
 
-    `statement 2; //executes when all the conditions are false   `
+      `statement 2; //executes when all the conditions are false   `
 
-     `}  `
+      `}  `
     
 **2)Switch Statement:**
 In Java, Switch statements are similar to if-else-if statements. The switch statement contains multiple blocks of code called cases and a single case is executed based on the variable which is being switched. The switch statement is easier to use instead of if-else-if statements. It also enhances the readability of the program.

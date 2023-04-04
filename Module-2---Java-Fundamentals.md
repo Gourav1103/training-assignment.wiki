@@ -251,3 +251,35 @@ Access modifiers are an important part of a declaration that can be accessed out
 * **Private:** Prevents a variable, method, or constructor from being accessed only from within the class in which it is declared.
 * **Default:** The default access occurs when none of the above access specifiers are specified. In such a case, the member is accessible within the package but not without the Java package.
 
+
+## Exception Handling
+
+Exception Handling in Java is one of the effective means to handle the runtime errors so that the regular flow of the application can be preserved. Java Exception Handling is a mechanism to handle runtime errors such as ClassNotFoundException, IOException, SQLException, RemoteException, etc.
+
+Exception is an unwanted or unexpected event, which occurs during the execution of a program, i.e. at run time, that disrupts the normal flow of the program’s instructions. Exceptions can be caught and handled by the program. When an exception occurs within a method, it creates an object. This object is called the exception object. It contains information about the exception, such as the name and description of the exception and the state of the program when the exception occurred.
+
+### **Major reasons why an exception Occurs**
+* Invalid user input
+* Device failure
+* Loss of network connection
+* Physical limitations (out of disk memory)
+* Code errors
+* Opening an unavailable file
+
+Errors represent irrecoverable conditions such as Java virtual machine (JVM) running out of memory, memory leaks, stack overflow errors, library incompatibility, infinite recursion, etc. Errors are usually beyond the control of the programmer, and we should not try to handle errors.
+differences between Error and Exception that is as follows: 
+
+* **Error**: An Error indicates a serious problem that a reasonable application should not try to catch.
+* **Exception**: Exception indicates conditions that a reasonable application might try to catch.
+
+
+Exception Hierarchy
+All exception and error types are subclasses of class Throwable, which is the base class of the hierarchy. One branch is headed by Exception. This class is used for exceptional conditions that user programs should catch. NullPointerException is an example of such an exception. Another branch, Error is used by the Java run-time system([JVM](https://www.geeksforgeeks.org/jvm-works-jvm-architecture/)) to indicate errors having to do with the run-time environment itself(JRE). StackOverflowError is an example of such an error.
+
+**Exception Hierarchy in Java**
+
+![image](https://user-images.githubusercontent.com/98448110/229677469-3cb67927-50b6-4a2a-a341-e92bd8191999.png)
+
+### How Programmer Handles an Exception?
+
+Customized Exception Handling: Java exception handling is managed via five keywords: **try**, **catch**, **throw**, **throws**, and **finally**. Briefly, here is how they work. Program statements that you think can raise exceptions are contained within a try block. If an exception occurs within the try block, it is thrown. Your code can catch this exception (using catch block) and handle it in some rational manner. System-generated exceptions are automatically thrown by the Java run-time system. To manually throw an exception, use the keyword throw. Any exception that is thrown out of a method must be specified as such by a throws clause. Any code that absolutely must be executed after a try block completes is put in a finally block.

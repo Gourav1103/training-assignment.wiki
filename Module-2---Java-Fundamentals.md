@@ -457,6 +457,29 @@ In Java, Switch statements are similar to if-else-if statements. The switch stat
    
    **! : Logical not operator**, used for inverting a boolean value. 
 
+ 
+
+ **3. Assignment Operator:** ‘=’ Assignment operator is used to assigning a value to any variable. It has a right to left 
+                          associativity, i.e. value given on the right-hand side of the operator is assigned to the variable on 
+                          the left, and therefore right-hand side value must be declared before using it or should be a 
+                          constant. 
+
+ **5. Logical Operators:** These operators are used to perform “logical AND” and “logical OR” operations, i.e., a function similar to AND gate and OR gate in digital electronics. One thing to keep in mind is the second condition is not evaluated if the first one is false, i.e., it has a short-circuiting effect. Used extensively to test for several conditions for making a decision. Java also has “Logical NOT”, which returns true when the condition is false and vice-versa
+
+**Conditional operators are:**
+
+**&&, Logical AND:** returns true when both conditions are true.
+
+**||, Logical OR:** returns true if at least one condition is true.
+
+**!, Logical NOT:** returns true when a condition is false and vice-versa
+
+
+ **9. instanceof operator:** The instance of the operator is used for type checking. It can be used to test if an object is an instance of a class, a subclass, or an interface. 
+
+**General format-**
+
+`object instance of class/subclass/interface`
 
 
 ## Exception Handling
@@ -494,16 +517,17 @@ Customized Exception Handling: Java exception handling is managed via five keywo
 
 `try {`
 
-    `// block of code to monitor for errors`
+`// block of code to monitor for errors`
 
-    `// the code you think can raise an exception`
+`// the code you think can raise an exception`
 
 `} catch (ExceptionType1 exOb) {`
 
-    `// exception handler for ExceptionType1`
+`// exception handler for ExceptionType1`
 
 `} catch (ExceptionType2 exOb) {`
-    `// exception handler for ExceptionType2`
+
+`// exception handler for ExceptionType2`
 
 `}`
 

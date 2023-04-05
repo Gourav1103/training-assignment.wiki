@@ -168,3 +168,16 @@ public void readFully(byte[] buf, int off, int len) throws IOException</td>
 </tr>
 </tbody></table>
 
+
+## ObjectOutputStream class in Java
+
+An ObjectOutputStream writes primitive data types and graphs of Java objects to an OutputStream. The objects can be read (reconstituted) using an ObjectInputStream. Persistent storage of objects can be accomplished by using a file for the stream.  
+
+* Only objects that support the java.io.Serializable interface can be written to streams. The class of each serializable object is encoded including the class name and signature of the class, the values of the object’s fields and arrays, and the closure of any other objects referenced from the initial objects.
+* The Java ObjectOutputStream is often used together with a Java ObjectInputStream. The ObjectOutputStream is used to write the Java objects, and the ObjectInputStream is used to read the objects again. 
+
+**Constructors : ** 
+
+* **protected ObjectOutputStream() :** Provide a way for subclasses that are completely reimplementing ObjectOutputStream to not have to allocate private data just used by this implementation of ObjectOutputStream.
+* **ObjectOutputStream(OutputStream out) :** Creates an ObjectOutputStream that writes to the specified OutputStream. 
+

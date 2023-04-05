@@ -116,7 +116,7 @@ class Encapsulated {
   type the text and send the message. You don't know the internal processing about the message delivery.
 
 **Example:**
-
+```
 // Abstract class
 abstract class Animal {
   // Abstract method (does not have a body)
@@ -126,7 +126,7 @@ abstract class Animal {
     System.out.println("Zzz");
   }
 }
-```
+
 // Subclass (inherit from Animal)
 class Pig extends Animal {
   public void animalSound() {
@@ -160,7 +160,7 @@ In Java polymorphism is mainly divided into two types:
 * Runtime Polymorphism
 
 
-### Compile-time polymorphism**
+### Compile-time polymorphism
  **Method Overloading:**
    Method Overloading: When there are multiple functions with the same name but different parameters then these functions are 
    said to be overloaded. Functions can be overloaded by changes in the number of arguments or/and a change in the type of 

@@ -197,3 +197,94 @@ public class DeleteFile {
 Deleted the file: filename.txt
 ```
 
+## FileInputStream class in java
+Java FileInputStream class obtains input bytes from a file. It is used for reading byte-oriented data (streams of raw bytes) such as image data, audio, video etc. You can also read character-stream data. But, for reading streams of characters, it is recommended to use FileReader class.
+
+**Java FileInputStream class methods**
+
+<table class="alt">
+<tbody><tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>int available()</td>
+<td>It is used to return the estimated number of bytes that can be read from the input stream.</td>
+</tr>
+<tr>
+<td>int read()</td>
+<td>It is used to read the byte of data from the input stream.</td>
+</tr>
+<tr>
+<td>int read(byte[] b)</td>
+<td>It is used to read up to <strong>b.length</strong> bytes of data from the input stream.</td>
+</tr>
+<tr>
+<td>int read(byte[] b, int off, int len)</td>
+<td>It is used to read up to <strong>len</strong> bytes of data from the input stream.</td>
+</tr>
+<tr>
+<td>long skip(long x)</td>
+<td>It is used to skip over and discards x bytes of data from the input stream.</td>
+</tr>
+<tr>
+<td>FileChannel getChannel()</td>
+<td>It is used to return the unique FileChannel object associated with the file input stream.</td>
+</tr>
+<tr>
+<td>FileDescriptor getFD()</td>
+<td>It is used to return the FileDescriptor object.</td>
+</tr>
+<tr>
+<td>protected void finalize()</td>
+<td>It is used to ensure that the close method is call when there is no more reference to the file input stream.</td>
+</tr>
+<tr>
+<td>void close()</td>
+<td>It is used to closes the stream.</td>
+</tr>
+</tbody></table>
+
+## FileOutputStream in Java
+
+Java FileOutputStream is an output stream used for writing data to a file.
+If you have to write primitive values into a file, use FileOutputStream class. You can write byte-oriented as well as character-oriented data through FileOutputStream class. But, for character-oriented data, it is preferred to use FileWriter than FileOutputStream.
+
+**FileOutputStream class methods**
+
+<table class="alt">
+<tbody><tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>protected void finalize()</td>
+<td>It is used to clean up the connection with the file output stream.</td>
+</tr>
+<tr>
+<td>void write(byte[] ary)</td>
+<td>It is used to write <strong>ary.length</strong> bytes from the byte array to the file output stream.</td>
+</tr>
+<tr>
+<td>void write(byte[] ary, int off, int len)</td>
+<td>It is used to write <strong>len</strong> bytes from the byte array starting at offset <strong>off</strong> to the file output stream.</td>
+</tr>
+<tr>
+<td>void write(int b)</td>
+<td>It is used to write the specified byte to the file output stream.</td>
+</tr>
+<tr>
+<td>FileChannel getChannel()</td>
+<td>It is used to return the file channel object associated with the file output stream.</td>
+</tr>
+<tr>
+<td>FileDescriptor getFD()</td>
+<td>It is used to return the file descriptor associated with the stream.</td>
+</tr>
+<tr>
+<td>void close()</td>
+<td>It is used to closes the file output stream.</td>
+</tr>
+</tbody></table>
+
+

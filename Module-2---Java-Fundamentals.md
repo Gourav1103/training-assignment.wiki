@@ -568,3 +568,28 @@ By this, now we don’t need to add an extra finally block for just passing the 
 Java provides us the facility to create our own exceptions which are basically derived classes of Exception. Creating our own Exception is known as a custom exception or user-defined exception. Basically, Java custom exceptions are used to customize the exception according to user needs. In simple words, we can say that a User-Defined Exception or custom exception is creating your own exception class and throwing that exception using the ‘throw’ keyword.
 
 
+
+## Input-Output in Java
+
+Java brings various Streams with its I/O package that helps the user to perform all the input-output operations. These streams support all the types of objects, data-types, characters, files etc to fully execute the I/O operations.
+
+  ![image](https://user-images.githubusercontent.com/98448110/229992003-95d3a91b-8f7d-47f9-94fc-cabe79044264.png)
+
+
+**Types of Stream**
+
+**1.Depending on the type of operations** , streams can be divided into two primary classes:
+* Input Stream: These streams are used to read data that must be taken as an input from a source array or file or any peripheral device. For eg., FileInputStream, BufferedInputStream, ByteArrayInputStream etc.
+
+* Output Stream: These streams are used to write data as outputs into an array or file or any output peripheral device. For eg., FileOutputStream, BufferedOutputStream, ByteArrayOutputStream etc.
+
+
+**2.Depending on the types of file**, Streams can be divided into two primary classes which can be further divided into other 
+ classes as can be seen through the diagram below followed by the explanations.
+ 
+ * ByteStream: This is used to process data byte by byte (8 bits). Though it has many classes, the FileInputStream and the FileOutputStream are the most popular ones. The FileInputStream is used to read from the source and FileOutputStream is used to write to the destination. 
+
+* CharacterStream: In Java, characters are stored using Unicode conventions. Character stream automatically allows us to read/write data character by character. Though it has many classes, the FileReader and the FileWriter are the most popular ones. FileReader and FileWriter are character streams used to read from the source and write to the destination respectively.
+
+
+

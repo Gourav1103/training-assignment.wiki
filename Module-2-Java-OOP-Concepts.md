@@ -79,7 +79,32 @@ Encapsulation is a fundamental concept in object-oriented programming (OOP) that
 In Java, encapsulation is achieved by declaring the instance variables of a class as private, which means they can only be accessed within the class. To allow outside access to the instance variables, public methods called getters and setters are defined, which are used to retrieve and modify the values of the instance variables, respectively. By using getters and setters, the class can enforce its own data validation rules and ensure that its internal state remains consistent.
 
 Example:
-
+```
+class Name {
+ 
+    private int age; // Private is using to hide the data 
+ 
+    public int getAge() { return age; } // getter
+ 
+    public void setAge(int age)
+    {
+        this.age = age;
+    } // setter
+}
+ 
+class Encapsulated {
+    public static void main(String[] args)
+    {
+ 
+        Name n1 = new Name();
+ 
+        n1.setAge(19);
+ 
+        System.out.println("The age of the person is: "
+                           + n1.getAge());
+    }
+}
+```
 
 ## Abstraction
   
@@ -90,7 +115,34 @@ Example:
   Another way, it shows only essential things to the user and hides the internal details, for example, sending SMS where you 
   type the text and send the message. You don't know the internal processing about the message delivery.
 
+**Example:**
 
+// Abstract class
+abstract class Animal {
+  // Abstract method (does not have a body)
+  public abstract void animalSound();
+  // Regular method
+  public void sleep() {
+    System.out.println("Zzz");
+  }
+}
+```
+// Subclass (inherit from Animal)
+class Pig extends Animal {
+  public void animalSound() {
+    // The body of animalSound() is provided here
+    System.out.println("The pig says: wee wee");
+  }
+}
+
+class Main {
+  public static void main(String[] args) {
+    Pig myPig = new Pig(); // Create a Pig object
+    myPig.animalSound();
+    myPig.sleep();
+  }
+}
+```
 ## Polymorphism
 
  The word polymorphism means having many forms. In simple words, we can define polymorphism as the ability of a message to be 

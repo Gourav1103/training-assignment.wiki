@@ -20,14 +20,14 @@ The eight classes of the java.lang package are known as wrapper classes in Java.
 
 <table class="alt">
 <tbody><tr><th>Primitive Type</th><th>Wrapper class</th></tr>
-<tr><td>boolean</td><td><a href="java-boolean">Boolean</a></td></tr>
-<tr><td>char</td><td><a href="post/java-character">Character</a></td></tr>
-<tr><td>byte</td><td><a href="java-byte">Byte</a></td></tr>
-<tr><td>short</td><td><a href="java-short">Short</a></td></tr>
-<tr><td>int</td><td><a href="java-integer">Integer</a></td></tr>
-<tr><td>long</td><td><a href="java-long">Long</a></td></tr>
-<tr><td>float</td><td><a href="java-float">Float</a></td></tr>
-<tr><td>double</td><td><a href="java-double">Double</a></td></tr>
+<tr><td>boolean</td><td>Boolean</td></tr>
+<tr><td>char</td><td>Character</td></tr>
+<tr><td>byte</td><td>Byte</td></tr>
+<tr><td>short</td><td>Short</td></tr>
+<tr><td>int</td><td>Integer</td></tr>
+<tr><td>long</td><td>Long</td></tr>
+<tr><td>float</td><td>Float</td></tr>
+<tr><td>double</td><td>Double</td></tr>
 </tbody></table>
 
 

@@ -314,7 +314,7 @@ In Hierarchical Inheritance, one class serves as a superclass (base class) for m
 
  In Multiple inheritances, one class can have more than one superclass and inherit features from all parent classes. Please note that Java does not support multiple inheritances with classes. In java, we can achieve multiple inheritances only through Interfaces. In the image below, Class C is derived from interfaces A and B.
 
-![image](https://user-images.githubusercontent.com/98448110/231382159-1421b860-beb2-4d81-8433-7ed23a16343a.png)
+   ![image](https://user-images.githubusercontent.com/98448110/231382159-1421b860-beb2-4d81-8433-7ed23a16343a.png)
 
 ### Hybrid Inheritance(Through Interfaces)
 

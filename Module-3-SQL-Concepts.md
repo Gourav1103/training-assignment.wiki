@@ -28,15 +28,15 @@ SQL follows the following rules:
 * The data returned is stored in a result table, called the result-set.
 
 **SELECT Syntax**
+```sql
+ SELECT column1, column2, ...
 
- `SELECT column1, column2, ...`
-
- `FROM table_name;`
-
+ FROM table_name;
+```
 Here, column1, column2, ... are the field names of the table you want to select data from. If you want to select all the fields available in the table, use the following syntax:
-
- `SELECT * FROM table_name;`
-
+```sql
+ SELECT * FROM table_name;
+```
 
 **SQL SELECT DISTINCT Statement**
 
@@ -46,11 +46,11 @@ Here, column1, column2, ... are the field names of the table you want to select 
 
 
 **SELECT DISTINCT Syntax**
+```sql
+  SELECT DISTINCT column1, column2, ...
 
-  `SELECT DISTINCT column1, column2, ...`
-
-  `FROM table_name;`
-
+  FROM table_name;
+```
 
 
 ## SQL WHERE Clause
@@ -59,13 +59,13 @@ Here, column1, column2, ... are the field names of the table you want to select 
 * It is used to extract only those records that fulfill a specified condition.
 
  **WHERE Syntax**
+```sql
+   SELECT column1, column2, ...
 
-   `SELECT column1, column2, ...`
-
-   `FROM table_name`
+   FROM table_name
    
-   `WHERE condition;`
-
+   WHERE condition;
+```
 
 
 ## SQL AND, OR, and NOT Operators
@@ -79,31 +79,31 @@ Here, column1, column2, ... are the field names of the table you want to select 
  The NOT operator displays a record if the condition(s) is NOT TRUE.
 
  **AND Syntax**
- 
-    `SELECT column1, column2, ...`
+ ```sql
+    SELECT column1, column2, ...
 
-    `FROM table_name`
+    FROM table_name
 
-    `WHERE condition1 AND condition2 AND condition3 ...;`
-
+    WHERE condition1 AND condition2 AND condition3 ...;
+```
 
  **OR Syntax**
- 
-    `SELECT column1, column2, ...`
+ ```sql
+    SELECT column1, column2, ...
 
-    `FROM table_name`
+    FROM table_name
 
-    `WHERE condition1 OR condition2 OR condition3 ...;
-
+    WHERE condition1 OR condition2 OR condition3 ...;
+ ```
  
  **NOT Syntax**
- 
-`   SELECT column1, column2, ...`
+ ```sql
+    SELECT column1, column2, ...
 
-   `FROM table_name`
+    FROM table_name
   
-   `WHERE NOT condition;`
-
+    WHERE NOT condition;
+```
 
 
  ## SQL ORDER BY Keyword
@@ -115,14 +115,13 @@ Here, column1, column2, ... are the field names of the table you want to select 
 
 
    **ORDER BY Syntax**
+  ```sql
+      SELECT column1, column2, ...
 
-     `SELECT column1, column2, ...`
+      FROM table_name
 
-     `FROM table_name`
-
-     `ORDER BY column1, column2, ... ASC|DESC;`
-
-
+      ORDER BY column1, column2, ... ASC|DESC;
+  ```
 
 
 ## SQL INSERT INTO Statement
@@ -135,20 +134,20 @@ Here, column1, column2, ... are the field names of the table you want to select 
 
     1. Specify both the column names and the values to be inserted:
       
+     ```sql
+      INSERT INTO table_name (column1, column2, column3, ...)
      
-     `INSERT INTO table_name (column1, column2, column3, ...)`
-     
-     `VALUES (value1, value2, value3, ...);`
-
+      VALUES (value1, value2, value3, ...);
+     ```
 
     2. If you are adding values for all the columns of the table, you do not need to specify the column names in the SQL 
        query. However, make sure the order of the values is in the same order as the columns in the table. Here, the INSERT 
        INTO syntax would be as follows:
      
-     
-      `INSERT INTO table_name`
+     ```
+      INSERT INTO table_name
 
-     `VALUES (value1, value2, value3, ...);`
-
+      VALUES (value1, value2, value3, ...);
+     ```
 
       

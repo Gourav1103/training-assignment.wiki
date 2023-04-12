@@ -1,19 +1,229 @@
 # Introduction to String
 
-In Java, string is basically an object that represents sequence of char values. An [array](https://www.javatpoint.com/array-in-java) of characters works same as Java string. For example:
+In Java, string is basically an object that represents sequence of char values. An array of characters works same as Java string. For example:
+```java
+ char[] ch={'G','o','u','r','v'};  
 
-`char[] ch={'j','a','v','a','t','p','o','i','n','t'};  `
-
-`String s=new String(ch);`  
-
+ String s=new String(ch);  
+```
 is same as:
 
-`String s="javatpoint";  `
+```
+java String s="Gourav";  
+```
 
 Java String class provides a lot of methods to perform operations on strings such as compare(), concat(), equals(), split(), length(), replace(), compareTo(), intern(), substring() etc.
 
 The java.lang.String class implements Serializable, Comparable and CharSequence interfaces.
- 
+
+## String mathods
+
+<html>
+<body>
+<table class="ws-table-all notranslate" style="margin:0">
+  <tbody><tr>
+    <th style="width:22%">Method</th>
+    <th style="width:62%">Description</th>
+    <th style="width:16%">Return Type</th>
+  </tr>
+  <tr>
+    <td>charAt()</td>
+    <td>Returns the character at the specified index (position)</td>
+    <td>char</td>
+  </tr>
+  <tr>
+    <td>codePointAt()</td>
+    <td>Returns the Unicode of the character at the specified index</td>
+    <td>int</td>
+  </tr>
+  <tr>
+    <td>codePointBefore()</td>
+    <td>Returns the Unicode of the character before the specified index</td>
+    <td>int</td>
+  </tr>
+  <tr>
+    <td>codePointCount()</td>
+    <td>Returns the number of Unicode values found in a string.</td>
+    <td>int</td>
+  </tr>
+  <tr>
+    <td>compareTo()</td>
+    <td>Compares two strings lexicographically</td>
+    <td>int</td>
+  </tr>
+  <tr>
+    <td>compareToIgnoreCase()</td>
+    <td>Compares two strings lexicographically, ignoring case differences</td>
+     <td>int</td>
+ </tr>
+  <tr>
+    <td>concat()</td>
+    <td>Appends a string to the end of another string</td>
+    <td>String</td>
+  </tr>
+  <tr>
+    <td>contains()</td>
+    <td>Checks whether a string contains a sequence of characters</td>
+    <td>boolean</td>
+  </tr>
+  <tr>
+    <td>contentEquals()</td>
+    <td>Checks whether a string contains the exact same sequence of characters 
+    of the specified CharSequence or StringBuffer</td>
+    <td>boolean</td>
+  </tr>
+  <tr>
+    <td>copyValueOf()</td>
+    <td>Returns a String that represents the characters of the character array</td>
+     <td>String</td>
+ </tr>
+  <tr>
+    <td>endsWith()</td>
+    <td>Checks whether a string ends with the specified character(s)</td>
+     <td>boolean</td>
+ </tr>
+  <tr>
+    <td>equals()</td>
+    <td>Compares two strings. Returns true if the strings are equal, and false 
+    if not</td>
+    <td>boolean</td>
+  </tr>
+  <tr>
+    <td>equalsIgnoreCase()</td>
+    <td>Compares two strings, ignoring case considerations</td>
+     <td>boolean</td>
+ </tr>
+  <tr>
+    <td>format()</td>
+    <td>Returns a formatted string using the specified locale, format string, and arguments</td>
+     <td>String</td>
+ </tr>
+  <tr>
+    <td>getBytes()</td>
+    <td>Encodes this String into a sequence of bytes using the named charset, storing the result into a new byte array</td>
+     <td>byte[]</td>
+ </tr>
+  <tr>
+    <td>getChars()</td>
+    <td>Copies characters from a string to an array of chars</td>
+     <td>void</td>
+ </tr>
+  <tr>
+    <td>hashCode()</td>
+    <td>Returns the hash code of a string</td>
+      <td>int</td>
+</tr>
+  <tr>
+    <td>indexOf()</td>
+   <td>Returns the position of the first found occurrence of specified characters in a string</td>
+      <td>int</td>
+ </tr>
+  <tr>
+    <td>intern()</td>
+    <td>Returns the canonical representation for the string object</td>
+     <td>String</td>
+ </tr>
+  <tr>
+    <td>isEmpty()</td>
+   <td>Checks whether a string is empty or not</td>
+      <td>boolean</td>
+ </tr>
+  <tr>
+    <td>lastIndexOf()</td>
+    <td>Returns the position of the last found occurrence of specified characters in a string</td>
+     <td>int</td>
+  </tr>
+  <tr>
+    <td>length()</td>
+    <td>Returns the length of a specified string</td>
+    <td>int</td>
+ </tr>
+  <tr>
+    <td>matches()</td>
+    <td>Searches a string for a match against a regular expression, and returns the matches</td>
+    <td>boolean</td>
+ </tr>
+  <tr>
+    <td>offsetByCodePoints()</td>
+    <td>Returns the index within this String that is offset from the given index by codePointOffset code points</td>
+    <td>int</td>
+  </tr>
+  <tr>
+    <td>regionMatches()</td>
+   <td>Tests if two string regions are equal</td>
+     <td>boolean</td>
+  </tr>
+  <tr>
+    <td>replace()</td>
+    <td>Searches a string for a specified value, and returns a new string where the specified values are replaced</td>
+    <td>String</td>
+  </tr>
+  <tr>
+    <td>replaceFirst()</td>
+   <td>Replaces the first occurrence of a substring that matches the given regular expression with the given replacement</td>
+    <td>String</td>
+ </tr>
+  <tr>
+    <td>replaceAll()</td>
+   <td>Replaces each substring of this string that matches the given regular expression with the given replacement</td>
+    <td>String</td>
+ </tr>
+ <tr>
+    <td>split()</td>
+   <td>Splits a string into an array of substrings</td>
+    <td>String[]</td>
+ </tr>
+  <tr>
+    <td>startsWith()</td>
+    <td>Checks whether a string starts with specified characters</td>
+    <td>boolean</td>
+ </tr>
+  <tr>
+    <td>subSequence()</td>
+   <td>Returns a new character sequence that is a subsequence of this sequence</td>
+    <td>CharSequence</td>
+ </tr>
+  <tr>
+    <td>substring()</td>
+  <td>Returns a new string which is the substring of a specified string</td>
+    <td>String</td>
+  </tr>
+  <tr>
+    <td>toCharArray()</td>
+    <td>Converts this string to a new character array</td>
+    <td>char[]</td>
+  </tr>
+  <tr>
+    <td>toLowerCase()</td>
+    <td>Converts a string to lower case letters</td>
+     <td>String</td>
+ </tr>
+  <tr>
+    <td>toString()</td>
+   <td>Returns the value of a String object</td>
+      <td>String</td>
+ </tr>
+  <tr>
+    <td>toUpperCase()</td>
+   <td>Converts a string to upper case letters</td>
+      <td>String</td>
+ </tr>
+  <tr>
+    <td>trim()</td>
+    <td>Removes whitespace from both ends of a string</td>
+    <td>String</td>
+  </tr>
+  <tr>
+    <td>valueOf()</td>
+    <td>Returns the string representation of the specified value</td>
+    <td>String</td>
+  </tr>
+</tbody>
+</table>
+</body>
+</html>
+
+
 ## CharSequence Interface
 
 The CharSequence interface is used to represent the sequence of characters. String, StringBuffer and StringBuilder classes implement it. It means, we can create strings in Java by using these three classes.

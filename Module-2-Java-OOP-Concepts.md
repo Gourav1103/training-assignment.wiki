@@ -22,55 +22,52 @@ A Class is like an object constructor, or a "blueprint" for creating objects.
 **Create Class**
 
  create a class, use the keyword class:
-
-`class Main{`
-
- `int price=100; //variable`
-
-`}`
-
+```
+class Main{
+ int price=100; //variable
+}
+```
 
 **Create an Object**
 
 In Java, an object is created from a class. We have already created the class named Main, so now we can use this to create objects.
 
 To create an object of Main, specify the class name, followed by the object name, and use the keyword new:
+```
+class Main{
 
-`class Main{`
+ int price 100;
 
- `int price 100;`
+   public static void main(String args[]){
 
-   `public static void main(String args[]){`
+    Main main=new Main(); //object of class Main
 
-    `Main main=new Main(); //object of class Main`
+ }
 
- `}`
-
-`}`
-
+}
+```
 
 **Multiple Objects**
 
 You can create multiple objects of one class:
+```
+class Main{
 
-`class Main{`
+ int price = 100;
 
-`int price = 100;`
+  public static void main(String args[]){
 
-`public static void main(String args[]){`
+  Main main1=new Main();
 
-`Main main1=new Main();`
+  Main main2=new Main();
 
-`Main main2=new Main();`
+  Main main3=new Main();
 
-`Main main3=new Main();`
+  Main main4=new Main();
 
-`Main main4=new Main();`
-
-`}`
-
-`}`
-
+ }
+}
+```
 
 ## Encapsulation
 
@@ -293,6 +290,34 @@ When we say derived class inherits the base class, it means, the derived class i
 * Sub Class: The class that inherits properties from another class is called Subclass or Derived Class. 
 * Super Class: The class whose properties are inherited by a subclass is called Base Class or Superclass.
 
+## Types of inheritance
 
+### Single Inheritance
 
- 
+In single inheritance, subclasses inherit the features of one superclass. In the image below, class A serves as a base class for the derived class B.
+
+![image](https://user-images.githubusercontent.com/98448110/231381269-180544cc-d9eb-41dc-afcd-059e592c34cd.png)
+
+### Multilevel Inheritance
+
+In Multilevel Inheritance, a derived class will be inheriting a base class, and as well as the derived class also acts as the base class for other classes. In the below image, class A serves as a base class for the derived class B, which in turn serves as a base class for the derived class C. In Java, a class cannot directly access the grandparent’s members. 
+
+![image](https://user-images.githubusercontent.com/98448110/231381529-59aecf53-a723-44fb-b6f7-5a032b87f961.png)
+
+### Hierarchical Inheritance
+
+In Hierarchical Inheritance, one class serves as a superclass (base class) for more than one subclass. In the below image, class A serves as a base class for the derived classes B, C, and D.
+
+![image](https://user-images.githubusercontent.com/98448110/231381733-8677bbed-289b-4e9c-bb99-7e2a36b05721.png)
+
+### Multiple Inheritance (Through Interfaces)
+
+ In Multiple inheritances, one class can have more than one superclass and inherit features from all parent classes. Please note that Java does not support multiple inheritances with classes. In java, we can achieve multiple inheritances only through Interfaces. In the image below, Class C is derived from interfaces A and B.
+
+![image](https://user-images.githubusercontent.com/98448110/231382159-1421b860-beb2-4d81-8433-7ed23a16343a.png)
+
+### Hybrid Inheritance(Through Interfaces)
+
+It is a mix of two or more of the above types of inheritance. Since java doesn’t support multiple inheritances with classes, hybrid inheritance is also not possible with classes. In java, we can achieve hybrid inheritance only through Interface.
+
+![image](https://user-images.githubusercontent.com/98448110/231382751-2cc0f45e-270c-4e20-b9d1-657bd262d8ab.png)

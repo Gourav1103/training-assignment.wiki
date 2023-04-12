@@ -26,16 +26,17 @@ And much, much more!
 * As Java is close to C++ and C#, it makes it easy for programmers to switch to Java or vice versa
 
 ## Java Syntax
+```java
+public class Main {
 
-`public class Main {`
-
-  `public static void main(String[] args) {`
+  public static void main(String[] args) {
     
     System.out.println("Hello I am Gourav");
   
-  `}`
+  }
 
- `}`
+ }
+```
 
 **The main Method**
 
@@ -176,19 +177,17 @@ Identifiers in Java can begin with a letter, an underscore, or a currency charac
 **Local Variables:**
 
 The scope of local variables will be only within the given method or class. These variables should be initialized during declaration. Access modifiers cannot be applied to local variables. A local variable declaration will be as shown below:
+```java
+public static void main(String[] args)
+{    
+String helloMessage;    
 
-`public static void main(String[] args)`
+helloMessage = “Hello, World!”;   
 
-`{    `
+System.out.println(helloMessage);
 
-`String helloMessage;    `
-
-`helloMessage = “Hello, World!”;    `
-
-`System.out.println(helloMessage);`
-
-`}`
-
+}
+```
 
 
 **Instance Variables:**
@@ -201,19 +200,19 @@ Here, unlike local variables, we don’t need to assign initial values.
 * It cannot be defined as abstract and static.
 
 An example can be shown as below:
+```java
+class Page {  
 
-`class Page {  `
+public String pageName;  
 
-`public String pageName;  `
+// instance variable with public access  
 
-`// instance variable with public access  `
+private int pageNumber;  
 
-`private int pageNumber;  `
+// instance variable with private access
 
-`// instance variable with private access`
-
-`}`
-
+}
+```
 
 **Constructors:**
 
@@ -285,19 +284,19 @@ In Java, the "if" statement is used to evaluate a condition. The control of the 
     block is executed if the condition of the if-block is evaluated as false.
     
     Syntax:
+```java
+     if(condition) {  
 
-    ` if(condition) {    `
+      statement 1; //executes when condition is true   
 
-     `statement 1; //executes when condition is true   `
+      }  
 
-     `}  `
+     else{  
 
-     `else{  `
+      statement 2; //executes when condition is false   
 
-     `statement 2; //executes when condition is false   `
-
-      `} `
-
+      } 
+```
     
   * if-else-if ladder:
     The if-else-if statement contains the if-statement followed by multiple else-if statements. In other words, we can say that 
@@ -305,56 +304,56 @@ In Java, the "if" statement is used to evaluate a condition. The control of the 
     the condition is true. We can also define an else statement at the end of the chain. 
     
     **Syntax of if-else-if statement is given below.**
+```java
+      if(condition 1) {    
 
-      `if(condition 1) {    `
+       statement 1; //executes when condition 1 is true   
 
-      `statement 1; //executes when condition 1 is true   `
+        }  
 
-       `}  `
+       else if(condition 2) {  
 
-      `else if(condition 2) {  `
-
-      `statement 2; //executes when condition 2 is true   `
+       statement 2; //executes when condition 2 is true   
     
-       `}  `
+       }  
     
-      `else {  `
+      else {  
 
-      `statement 2; //executes when all the conditions are false   `
+       statement 2; //executes when all the conditions are false   
 
-      `}  `
-    
+      }  
+ ```   
 **2)Switch Statement:**
 In Java, Switch statements are similar to if-else-if statements. The switch statement contains multiple blocks of code called cases and a single case is executed based on the variable which is being switched. The switch statement is easier to use instead of if-else-if statements. It also enhances the readability of the program.
  
  The syntax to use the switch statement is given below.
- 
-   `switch (expression) {`
+ ```java
+   switch (expression) {
     
-   `case value_1:`
+    case value_1:
         
-   `// statements_1;`
+    // statements_1;
         
-   `break;`
+    break;
     
-   `case value_2:`
+    case value_2:
         
-   `// statements_2;`
+    // statements_2;
       
-   `break;`
+    break;
     
-   `.....`
+    .....
     
-   `.....`
+    .....
     
-   `default:`
+    default:
         
-   `// default_statements;`
+    // default_statements;
      
-   `break;`
+    break;
 
-   `}`
-
+   }
+```
 
 **Loop Statements**
 
@@ -368,45 +367,47 @@ In Java, Switch statements are similar to if-else-if statements. The switch stat
                condition. The while loop can be thought of as a repeating if statement.
    
    **Syntax:**
-    
-    `while (boolean condition)`
+   ```java 
+     while (boolean condition)
 
-    `{`
+     {
 
-     `loop statements...`
+      loop statements...
 
-    `}`   
+     }   
+   ```
 
  * **for loop:** for loop provides a concise way of writing the loop structure. Unlike a while loop, a for statement consumes 
                  the initialization, condition and increment/decrement in one line thereby providing a shorter, easy to debug 
                  structure of looping. 
       
      **Syntax:**
+```java
+       for (initialization condition; testing condition;increment/decrement)
 
-      `for (initialization condition; testing condition;increment/decrement)`
+       {
 
-      `{`
+        statement(s)
 
-       `statement(s)`
-
-      `}`
-
+       }
+```
 
  * **do while:** do while loop is similar to while loop with only difference that it checks for condition after executing the 
                  statements, and therefore is an example of Exit Control Loop. 
     
      **Syntax:**
-      
-      ` do`
+   ```java   
+       do
 
-      `{`
+       {
 
-      `statements..`
+        statements..
 
-      `}`
+       }
 
-      `while (condition);`
+       while (condition);
 
+   ```
 
 ## Operators
  
@@ -514,29 +515,29 @@ All exception and error types are subclasses of class Throwable, which is the ba
 Customized Exception Handling: Java exception handling is managed via five keywords: **try**, **catch**, **throw**, **throws**, and **finally**. Briefly, here is how they work. Program statements that you think can raise exceptions are contained within a try block. If an exception occurs within the try block, it is thrown. Your code can catch this exception (using catch block) and handle it in some rational manner. System-generated exceptions are automatically thrown by the Java run-time system. To manually throw an exception, use the keyword throw. Any exception that is thrown out of a method must be specified as such by a throws clause. Any code that absolutely must be executed after a try block completes is put in a finally block.
 
 **How to Use the try-catch Clause?**
+```java
+ try {
 
-`try {`
+ // block of code to monitor for errors
 
-`// block of code to monitor for errors`
+ // the code you think can raise an exception
 
-`// the code you think can raise an exception`
+ } catch (ExceptionType1 exOb) {
 
-`} catch (ExceptionType1 exOb) {`
+ // exception handler for ExceptionType1
 
-`// exception handler for ExceptionType1`
+ } catch (ExceptionType2 exOb) {
 
-`} catch (ExceptionType2 exOb) {`
+ // exception handler for ExceptionType2
 
-`// exception handler for ExceptionType2`
+ }
 
-`}`
+ // optional
 
-`// optional`
+ finally {  // block of code to be executed after try block ends 
 
-`finally {  // block of code to be executed after try block ends `
-
-`}`
-
+ }
+```
 
 ### **try block with resources**
 
@@ -547,19 +548,19 @@ You can pass any object as a resource that implements java.lang.AutoCloseable, w
 By this, now we don’t need to add an extra finally block for just passing the closing statements of the resources. The resources will be closed as soon as the try-catch block is executed.
 
 **Syntax: Try-with-resources**
- 
- `try(declare resources here) {`
+ ```java
+  try(declare resources here) {
 
- `// use resources`
+  // use resources
 
- `}`
+  }
 
- `catch(FileNotFoundException e) {`
+  catch(FileNotFoundException e) {
 
- `// exception handling`
+  // exception handling
 
- `}`
-
+  }
+```
 
 ### Custom Exception
 

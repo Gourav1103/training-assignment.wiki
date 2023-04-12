@@ -296,19 +296,19 @@ When we say derived class inherits the base class, it means, the derived class i
 
 In single inheritance, subclasses inherit the features of one superclass. In the image below, class A serves as a base class for the derived class B.
 
-![image](https://user-images.githubusercontent.com/98448110/231381269-180544cc-d9eb-41dc-afcd-059e592c34cd.png)
+  ![image](https://user-images.githubusercontent.com/98448110/231381269-180544cc-d9eb-41dc-afcd-059e592c34cd.png)
 
 ### Multilevel Inheritance
 
 In Multilevel Inheritance, a derived class will be inheriting a base class, and as well as the derived class also acts as the base class for other classes. In the below image, class A serves as a base class for the derived class B, which in turn serves as a base class for the derived class C. In Java, a class cannot directly access the grandparent’s members. 
 
-![image](https://user-images.githubusercontent.com/98448110/231381529-59aecf53-a723-44fb-b6f7-5a032b87f961.png)
+  ![image](https://user-images.githubusercontent.com/98448110/231381529-59aecf53-a723-44fb-b6f7-5a032b87f961.png)
 
 ### Hierarchical Inheritance
 
 In Hierarchical Inheritance, one class serves as a superclass (base class) for more than one subclass. In the below image, class A serves as a base class for the derived classes B, C, and D.
 
-![image](https://user-images.githubusercontent.com/98448110/231381733-8677bbed-289b-4e9c-bb99-7e2a36b05721.png)
+   ![image](https://user-images.githubusercontent.com/98448110/231381733-8677bbed-289b-4e9c-bb99-7e2a36b05721.png)
 
 ### Multiple Inheritance (Through Interfaces)
 

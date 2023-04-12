@@ -31,3 +31,65 @@ The eight classes of the java.lang package are known as wrapper classes in Java.
 </tbody></table>
 
 
+## Autoboxing 
+
+**Autoboxing** refers to the conversion of a primitive value into an object of the corresponding wrapper class is called autoboxing. For example, converting int to Integer class. 
+The Java compiler applies autoboxing when a primitive value is: 
+* Passed as a parameter to a method that expects an object of the corresponding wrapper class.
+* Assigned to a variable of the corresponding wrapper class.
+
+**Example:-**
+ 
+```
+public class AutoboxingExample {
+    public static void main(String[] args) {
+        // autoboxing int to Integer
+        Integer i = 10;
+        
+        // autoboxing double to Double
+        Double d = 3.14;
+        
+        // autoboxing boolean to Boolean
+        Boolean b = true;
+        
+        // autoboxing char to Character
+        Character c = 'a';
+        
+        System.out.println(i);
+        System.out.println(d);
+        System.out.println(b);
+        System.out.println(c);
+    }
+}
+
+```
+
+## Unboxing
+
+Unboxing on the other hand refers to converting an object of a wrapper type to its corresponding primitive value. For example conversion of Integer to int. 
+
+The Java compiler applies to unbox when an object of a wrapper class is: 
+* Passed as a parameter to a method that expects a value of the corresponding primitive type.
+* Assigned to a variable of the corresponding primitive type.
+
+**Example:-**
+```
+public class UnboxingExample {
+    public static void main(String[] args) {
+        // autoboxing int to Integer
+        Integer i = 10;
+        
+        // unboxing Integer to int
+        int j = i;
+        
+        // autoboxing double to Double
+        Double d = 3.14;
+        
+        // unboxing Double to double
+        double e = d;
+        
+        System.out.println(j);
+        System.out.println(e);
+    }
+}
+```

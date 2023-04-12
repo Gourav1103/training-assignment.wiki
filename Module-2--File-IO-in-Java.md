@@ -4,7 +4,7 @@ The File class from the java.io package, allows us to work with files.
 To use the File class, create an object of the class, and specify the filename or directory name:
 
 **Example:**
- ```
+ ```java
  import java.io.File;  // Import the File class
  File myObj = new File("filename.txt"); // Specify the filename
  ```
@@ -92,7 +92,7 @@ For example:
 To create a file in Java, you can use the createNewFile() method. This method returns a boolean value: true if the file was successfully created, and false if the file already exists. Note that the method is enclosed in a try...catch block. This is necessary because it throws an IOException if an error occurs.
 
 Example:
-```
+```java
 import java.io.File;  // Import the File class
 import java.io.IOException;  // Import the IOException class to handle errors
 public class CreateFile {
@@ -120,7 +120,7 @@ File created: filename.txt
 To create a file in a specific directory (requires permission), specify the path of the file and use double backslashes to escape the "\" character (for Windows). On Mac and Linux you can just write the path, like: /Users/name/filename.txt
 
 **Example:**
-```
+```java
 File myObj = new File("C:\\Users\\MyName\\filename.txt");
 ```
 
@@ -129,7 +129,7 @@ File myObj = new File("C:\\Users\\MyName\\filename.txt");
 FileWriter class together with its write() method to write some text to the file we created in the example above. Note that when you are done writing to the file, you should close it with the close() method:
 
 **Example:**
-```
+```java
 import java.io.FileWriter;   // Import the FileWriter class
 import java.io.IOException;  // Import the IOException class to handle errors
 
@@ -153,7 +153,7 @@ public class WriteToFile {
 we use the Scanner class to read the contents of the text file:
 
 **Example:**
-```
+```java
 import java.io.File;  // Import the File class
 import java.io.FileNotFoundException;  // Import this class to handle errors
 import java.util.Scanner; // Import the Scanner class to read text files
@@ -179,7 +179,7 @@ public class ReadFile {
 To delete a file in Java, use the delete() method:
 
 **Example:**
-```
+```java
 import java.io.File;  // Import the File class
 public class DeleteFile {
   public static void main(String[] args) { 

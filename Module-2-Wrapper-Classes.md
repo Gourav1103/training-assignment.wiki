@@ -40,7 +40,7 @@ The Java compiler applies autoboxing when a primitive value is:
 
 **Example:-**
  
-```
+```java
 public class AutoboxingExample {
     public static void main(String[] args) {
         // autoboxing int to Integer
@@ -73,7 +73,7 @@ The Java compiler applies to unbox when an object of a wrapper class is:
 * Assigned to a variable of the corresponding primitive type.
 
 **Example:-**
-```
+```java
 public class UnboxingExample {
     public static void main(String[] args) {
         // autoboxing int to Integer

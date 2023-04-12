@@ -1,0 +1,2 @@
+# Introduction
+Functional programming is a programming paradigm that emphasizes the use of pure functions and immutable data structures. It is based on mathematical principles and has its roots in lambda calculus.

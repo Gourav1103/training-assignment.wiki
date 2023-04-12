@@ -22,7 +22,7 @@ A Class is like an object constructor, or a "blueprint" for creating objects.
 **Create Class**
 
  create a class, use the keyword class:
-```
+```java
 class Main{
  int price=100; //variable
 }
@@ -33,7 +33,7 @@ class Main{
 In Java, an object is created from a class. We have already created the class named Main, so now we can use this to create objects.
 
 To create an object of Main, specify the class name, followed by the object name, and use the keyword new:
-```
+```java
 class Main{
 
  int price 100;
@@ -50,7 +50,7 @@ class Main{
 **Multiple Objects**
 
 You can create multiple objects of one class:
-```
+```java
 class Main{
 
  int price = 100;
@@ -76,7 +76,7 @@ Encapsulation is a fundamental concept in object-oriented programming (OOP) that
 In Java, encapsulation is achieved by declaring the instance variables of a class as private, which means they can only be accessed within the class. To allow outside access to the instance variables, public methods called getters and setters are defined, which are used to retrieve and modify the values of the instance variables, respectively. By using getters and setters, the class can enforce its own data validation rules and ensure that its internal state remains consistent.
 
 Example:
-```
+```java
 class Name {
  
     private int age; // Private is using to hide the data 
@@ -113,7 +113,7 @@ class Encapsulated {
   type the text and send the message. You don't know the internal processing about the message delivery.
 
 **Example:**
-```
+```java
 // Abstract class
 abstract class Animal {
   // Abstract method (does not have a body)
@@ -164,7 +164,7 @@ In Java polymorphism is mainly divided into two types:
    arguments.
 
 **Example:**
-```
+```java
   // Class 1
   // Helper class
 class Helper {
@@ -216,7 +216,7 @@ It is also known as Dynamic Method Dispatch. It is a process in which a function
 Method overriding, on the other hand, occurs when a derived class has a definition for one of the member functions of the base class. That base function is said to be overridden.
 
 **Example:**
-```
+```java
 / Class 1
 // Helper class
 class Parent {

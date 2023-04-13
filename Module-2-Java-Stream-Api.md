@@ -46,3 +46,62 @@ Intermediate Operations:
    int even = number.stream().filter(x->x%2==0).reduce(0,(ans,i)-> ans+i);
 ```
    Here ans variable is assigned 0 as the initial value and i is added to it .
+
+## Lembda Expression
+
+Lambda expressions are a feature introduced in Java 8 that allows you to define a small block of code that can be passed around as an object. Lambda expressions are used extensively in Java to provide a more concise and functional way of implementing interfaces with a single abstract method (SAM interfaces).
+
+**The syntax for a lambda expression is:**
+```java
+(parameters) -> expression
+```
+Here, the parameters represent the input arguments to the lambda expression, and the expression is the code that gets executed when the lambda expression is invoked.
+
+**For example:**
+
+```java
+interface MyInterface {
+    void myMethod();
+}
+```
+
+we can create an instance of this interface using a lambda expression as follows:
+```java
+MyInterface obj = () -> System.out.println("Hello World!");
+```
+Here, the lambda expression ( ) -> System.out.println("Hello World!") is used to implement the myMethod() of the MyInterface interface. The () specifies that there are no input arguments to the lambda expression, and the System.out.println("Hello World!") is the expression that gets executed when the lambda expression is invoked.
+
+Lambda expressions can also have multiple input arguments and can be used with other functional interfaces that have more than one abstract method. Additionally, lambda expressions can capture variables from their enclosing scope, which makes them a powerful tool for functional programming in Java.
+
+## Functional Interface
+
+Functional interfaces play a critical role in Java Streams API, which provides a powerful and functional way of working with collections of data.
+
+A functional interface is an interface that has a single abstract method (SAM interface). In Java Streams API, the functional interfaces are used to represent various operations that can be performed on a stream.
+
+Some of the common functional interfaces used in Java Streams API include:
+
+* **Predicate<T>:** It is a functional interface that takes an input argument of type T and returns a boolean value. It is used to filter elements from a stream based on a given condition.
+
+* **Function<T, R>:** It is a functional interface that takes an input argument of type T and returns a result of type R. It is used to transform or map elements of a stream into a different type.
+
+* **Consumer<T>:** It is a functional interface that takes an input argument of type T and performs some operation on it. It is used to consume elements of a stream.
+
+* **Supplier<T>:** It is a functional interface that has no input arguments and returns a result of type T. It is used to provide a source of data for a stream.
+
+* **Comparator<T>:** It is a functional interface that takes two input arguments of type T and returns an integer value. It is used to sort elements of a stream based on a given order.
+
+Using functional interfaces in Java Streams API, we can create a pipeline of operations to perform on a stream of data. Each operation takes a functional interface as an argument, which defines the operation to be performed on the stream.
+
+For example:
+```java
+List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5);
+int result = numbers.stream()
+                   .filter(n -> n % 2 == 0)
+                   .map(n -> n * n)
+                   .reduce(0, Integer::sum);
+System.out.println(result); // Prints 20
+```
+Here, the filter() method takes a Predicate<Integer> functional interface as an argument to filter out all even numbers. The map() method takes a Function<Integer, Integer> functional interface to square each number. Finally, the reduce() method takes a BinaryOperator<Integer> functional interface to sum up all the squared even numbers.
+
+

@@ -151,4 +151,267 @@ Here, column1, column2, ... are the field names of the table you want to select 
       VALUES (value1, value2, value3, ...);
  ```
 
+## Sql Null Values
+
+A field with a NULL value is a field with no value.
+
+If a field in a table is optional, it is possible to insert a new record or update a record without adding a value to this field. Then, the field will be saved with a NULL value.
       
+We will have to use the IS NULL and IS NOT NULL operators instead.
+
+**IS NULL Syntax**
+``` sql
+SELECT column_names
+FROM table_name
+WHERE column_name IS NULL;
+```
+
+**IS NOT NULL Syntax**
+```sql
+SELECT column_names
+FROM table_name
+WHERE column_name IS NOT NULL;
+```
+
+## Sql UPDATE Statement
+
+The UPDATE statement is used to modify the existing records in a table.
+
+**UPDATE Syntax**
+```sql
+UPDATE table_name
+SET column1 = value1, column2 = value2, ...
+WHERE condition;
+```
+
+## Sql DELETE Statement
+
+The DELETE statement is used to delete existing records in a table.
+
+**DELETE Syntax**
+```sql
+DELETE FROM table_name WHERE condition;
+```
+
+**Delete All Records**
+```sql
+DELETE FROM table_name;
+```
+
+## SQL LIMIT Clause
+
+The LIMIT clause is used to specify the number of records to return.
+
+The LIMIT clause is useful on large tables with thousands of records. Returning a large number of records can impact performance.
+
+**Syntax**
+```sql
+SELECT column_name(s)
+FROM table_name
+WHERE condition
+LIMIT number;
+```
+
+## SQL Aggregate function
+
+The **MIN()** function returns the smallest value of the selected column.
+**MIN() Syntax**
+```sql
+SELECT MIN(column_name)
+FROM table_name
+WHERE condition;
+```
+The **MAX()** function returns the largest value of the selected column.
+
+**MAX() Syntax**
+```sql
+SELECT MAX(column_name)
+FROM table_name
+WHERE condition;
+```
+  
+The **COUNT()** function returns the number of rows that matches a specified criterion.
+
+**COUNT() Syntax**
+```sql
+SELECT COUNT(column_name)
+FROM table_name
+WHERE condition;
+```
+
+The **AVG()** function returns the average value of a numeric column. 
+
+**AVG() Syntax**
+```sql
+SELECT AVG(column_name)
+FROM table_name
+WHERE condition;
+```
+
+The **SUM()** function returns the total sum of a numeric column. 
+
+**SUM() Syntax**
+```sql
+SELECT SUM(column_name)
+FROM table_name
+WHERE condition;
+```
+
+## SQL LIKE operator
+
+The **LIKE** operator is used in a WHERE clause to search for a specified pattern in a column.
+
+There are two wildcards often used in conjunction with the LIKE operator:
+
+*  The percent sign (%) represents zero, one, or multiple characters
+*  The underscore sign (_) represents one, single character
+
+The percent sign and the underscore can also be used in combinations!
+
+**LIKE Syntax**
+```sql
+SELECT column1, column2, ...
+FROM table_name
+WHERE columnN LIKE pattern;
+```
+
+## SQL Wildcards 
+
+A wildcard character is used to substitute one or more characters in a string.
+
+Wildcard characters are used with the LIKE operator. The **LIKE** operator is used in a **WHERE** clause to search for a specified pattern in a column.
+
+**Wildcard Characters in SQL Server**
+<html>
+<body>
+<table class="ws-table-all notranslate">
+  <tbody><tr>
+    <th>Symbol</th>
+    <th>Description</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td>%</td>
+    <td>Represents zero or more characters</td>
+    <td>bl% finds bl, black, blue, and blob</td>
+  </tr>
+  <tr>
+    <td>_</td>
+    <td>Represents a single character</td>
+    <td>h_t finds hot, hat, and hit</td>
+  </tr>
+  <tr>
+    <td>[]</td>
+    <td>Represents any single character within the brackets</td>
+    <td>h[oa]t finds hot and hat, but not hit</td>
+  </tr>
+  <tr>
+    <td>^</td>
+    <td>Represents any character not in the brackets</td>
+    <td>h[^oa]t finds hit, but not hot and hat</td>
+  </tr>
+  <tr>
+    <td>-</td>
+    <td>Represents any single character within the specified range</td>
+    <td>c[a-b]t finds cat and cbt</td>
+  </tr>
+  </tbody></table>
+</body>
+</html>
+
+
+All the wildcards can also be used in combinations!
+
+Here are some examples showing different **LIKE** operators with '%' and '_' wildcards:
+
+<html>
+<body>
+<table class="ws-table-all notranslate">
+  <tbody><tr>
+    <th>LIKE Operator</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>WHERE CustomerName LIKE 'a%'</td>
+    <td>Finds any values that starts with "a"</td>
+  </tr>
+  <tr>
+    <td>WHERE CustomerName LIKE '%a'</td>
+    <td>Finds any values that ends with "a"</td>
+  </tr>
+  <tr>
+    <td>WHERE CustomerName LIKE '%or%'</td>
+    <td>Finds any values that have "or" in any position</td>
+  </tr>
+  <tr>
+    <td>WHERE CustomerName LIKE '_r%'</td>
+    <td>Finds any values that have "r" in the second position</td>
+  </tr>
+  <tr>
+    <td>WHERE CustomerName LIKE 'a__%'</td>
+    <td>Finds any values that starts with "a" and are at least 3 characters in length</td>
+  </tr>
+  <tr>
+    <td>WHERE ContactName LIKE 'a%o'</td>
+    <td>Finds any values that starts with "a" and ends with "o"</td>
+  </tr>
+</tbody></table>
+</body>
+</html>
+
+## SQL IN Operator
+
+The **IN** operator allows you to specify multiple values in a WHERE clause.
+
+The **IN** operator is a shorthand for multiple OR conditions.
+
+**IN Syntax**
+```sql
+SELECT column_name(s)
+FROM table_name
+WHERE column_name IN (value1, value2, ...);
+```
+or:
+```sql
+SELECT column_name(s)
+FROM table_name
+WHERE column_name IN (SELECT STATEMENT);
+```
+
+## SQL BETWEEN Operator
+
+The **BETWEEN** operator selects values within a given range. The values can be numbers, text, or dates.
+
+The **BETWEEN** operator is inclusive: begin and end values are included. 
+
+**BETWEEN Syntax**
+
+```sql
+SELECT column_name(s)
+FROM table_name
+WHERE column_name BETWEEN value1 AND value2;
+```
+
+## SQL Alias
+
+SQL aliases are used to give a table, or a column in a table, a temporary name.
+
+Aliases are often used to make column names more readable.
+
+An alias only exists for the duration of that query.
+
+An alias is created with the AS keyword.
+
+**Alias Column Syntax**
+```sql
+SELECT column_name AS alias_name
+FROM table_name;
+```
+
+**Alias Table Syntax**
+
+```sql
+SELECT column_name(s)
+FROM table_name AS alias_name;
+```
+

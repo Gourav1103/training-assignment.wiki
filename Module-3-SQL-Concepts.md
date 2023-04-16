@@ -151,7 +151,7 @@ Here, column1, column2, ... are the field names of the table you want to select 
       VALUES (value1, value2, value3, ...);
  ```
 
-## Sql Null Values
+## SQL Null Values
 
 A field with a NULL value is a field with no value.
 
@@ -173,7 +173,7 @@ FROM table_name
 WHERE column_name IS NOT NULL;
 ```
 
-## Sql UPDATE Statement
+## SQL UPDATE Statement
 
 The UPDATE statement is used to modify the existing records in a table.
 
@@ -184,7 +184,7 @@ SET column1 = value1, column2 = value2, ...
 WHERE condition;
 ```
 
-## Sql DELETE Statement
+## SQL DELETE Statement
 
 The DELETE statement is used to delete existing records in a table.
 
@@ -414,4 +414,257 @@ FROM table_name;
 SELECT column_name(s)
 FROM table_name AS alias_name;
 ```
+
+## SQL JOINS
+
+A **JOIN** clause is used to combine rows from two or more tables, based on a related column between them.
+
+Let's look at a selection from the "Orders" table:
+
+<table class="ws-table-all notranslate">
+  <tbody><tr>
+    <th style="width:15%">OrderID</th>
+    <th>CustomerID</th>
+    <th>OrderDate</th>
+  </tr>
+  <tr>
+    <td>10308</td>
+    <td>2</td>
+    <td>1996-09-18</td>
+  </tr>
+  <tr>
+    <td>10309</td>
+    <td>37</td>
+    <td>1996-09-19</td>
+  </tr>
+  <tr>
+    <td>10310</td>
+    <td>77</td>
+    <td>1996-09-20</td>
+  </tr>
+</tbody></table>
+
+Then, look at a selection from the "Customers" table:
+
+<table class="ws-table-all notranslate">
+  <tbody><tr>
+    <th style="width:15%">CustomerID</th>
+    <th>CustomerName</th>
+    <th>ContactName</th>
+    <th>Country</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>Alfreds Futterkiste</td>
+    <td>Maria Anders</td>
+    <td>Germany</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Ana Trujillo Emparedados y helados</td>
+    <td>Ana Trujillo</td>
+    <td>Mexico</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Antonio Moreno Taquería</td>
+    <td>Antonio Moreno</td>
+    <td>Mexico</td>
+  </tr>
+</tbody></table>
+
+
+Then, we can create the following SQL statement (that contains an **INNER JOIN**), that selects records that have matching values in both tables:
+```sql
+SELECT Orders.OrderID, Customers.CustomerName, Orders.OrderDate
+FROM Orders
+INNER JOIN Customers ON Orders.CustomerID=Customers.CustomerID;
+```
+
+**Output**
+
+<table class="ws-table-all notranslate">
+  <tbody><tr>
+    <th style="width:15%">OrderID</th>
+    <th style="width:70%">CustomerName</th>
+    <th style="width:15%">OrderDate</th>
+  </tr>
+  <tr>
+    <td>10308</td>
+    <td>Ana Trujillo Emparedados y helados</td>
+    <td>9/18/1996</td>
+  </tr>
+  <tr>
+    <td>10365</td>
+    <td>Antonio Moreno Taquería</td>
+    <td>11/27/1996</td>
+  </tr>
+  <tr>
+    <td>10383</td>
+    <td>Around the Horn</td>
+    <td>12/16/1996</td>
+  </tr>
+  <tr>
+    <td>10355</td>
+    <td>Around the Horn</td>
+    <td>11/15/1996</td>
+  </tr>
+  <tr>
+    <td>10278</td>
+    <td>Berglunds snabbköp</td>
+    <td>8/12/1996</td>
+  </tr>
+</tbody></table>
+
+
+## Different types of SQL Joins
+
+* **(INNER) JOIN:** Returns records that have matching values in both tables
+
+* **LEFT (OUTER) JOIN:** Returns all records from the left table, and the matched records from the right table
+
+* **RIGHT (OUTER) JOIN:** Returns all records from the right table, and the matched records from the left table
+
+* **FULL (OUTER) JOIN:** Returns all records when there is a match in either left or right table
+
+![image](https://user-images.githubusercontent.com/98448110/232315763-d564e9e9-8b05-4fee-8faf-92ec16ca3102.png)
+
+
+![image](https://user-images.githubusercontent.com/98448110/232315782-10182d5e-bd5d-4e50-aa59-f6af5f2cc88c.png)
+
+
+![image](https://user-images.githubusercontent.com/98448110/232315791-67c02602-f6c8-4e6e-8390-b2bd564eb8c8.png)
+
+![image](https://user-images.githubusercontent.com/98448110/232315800-42edba3e-e2d3-47e6-b05b-942e04a22aff.png)
+
+
+## SQL UNION Operators
+
+The UNION operator is used to combine the result-set of two or more SELECT statements.
+
+* Every SELECT statement within UNION must have the same number of columns
+
+* The columns must also have similar data types
+
+* The columns in every SELECT statement must also be in the same order
+
+**UNION Syntax**
+```sql
+SELECT column_name(s) FROM table1
+UNION
+SELECT column_name(s) FROM table2;
+```
+
+**UNION ALL Syntax**
+
+The UNION operator selects only distinct values by default. To allow duplicate values, use UNION ALL:
+
+```sql
+SELECT column_name(s) FROM table1
+UNION ALL
+SELECT column_name(s) FROM table2;
+```
+
+## SQL GROUP BY Statement
+
+The **GROUP BY** statement groups rows that have the same values into summary rows, like "find the number of customers in each country".
+
+The GROUP BY statement is often used with aggregate functions (COUNT(), MAX(), MIN(), SUM(), AVG()) to group the result-set by one or more columns.
+
+**GROUP BY Syntax**
+```sql
+SELECT column_name(s)
+FROM table_name
+WHERE condition
+GROUP BY column_name(s)
+ORDER BY column_name(s);
+```
+
+## SQL HAVING Clause
+
+The **HAVING** clause was added to SQL because the WHERE keyword cannot be used with aggregate functions.
+
+**HAVING Syntax**
+```sql
+SELECT column_name(s)
+FROM table_name
+WHERE condition
+GROUP BY column_name(s)
+HAVING condition
+ORDER BY column_name(s);
+```
+
+## SQL EXISTS Operator
+
+The **EXISTS** operator is used to test for the existence of any record in a subquery.
+
+The **EXISTS** operator returns TRUE if the subquery returns one or more records.
+
+**EXISTS Syntax**
+```sql
+SELECT column_name(s)
+FROM table_name
+WHERE EXISTS
+(SELECT column_name FROM table_name WHERE condition);
+```
+
+## SQL ANY and ALL Operators
+
+The **ANY** and **ALL** operators allow you to perform a comparison between a single column value and a range of other values.
+
+### The SQL ANY Operator
+**The ANY operator:**
+
+* returns a boolean value as a result
+* returns TRUE if ANY of the subquery values meet the condition
+ 
+ANY means that the condition will be true if the operation is true for any of the values in the range.
+
+**ANY Syntax**
+```sql
+SELECT column_name(s)
+FROM table_name
+WHERE column_name operator ANY
+  (SELECT column_name
+  FROM table_name
+  WHERE condition);
+```
+
+### The SQL ALL Operator
+The ALL operator:
+
+* returns a boolean value as a result
+* returns TRUE if ALL of the subquery values meet the condition
+* is used with SELECT, WHERE and HAVING statements
+
+ALL means that the condition will be true only if the operation is true for all values in the range. 
+
+**ALL Syntax With SELECT**
+```sql
+SELECT ALL column_name(s)
+FROM table_name
+WHERE condition;
+```
+
+## SQL Stored Procedures 
+
+A stored procedure is a prepared SQL code that you can save, so the code can be reused over and over again.
+
+So if you have an SQL query that you write over and over again, save it as a stored procedure, and then just call it to execute it.
+
+You can also pass parameters to a stored procedure, so that the stored procedure can act based on the parameter value(s) that is passed.
+
+**Stored Procedure Syntax**
+```sql
+CREATE PROCEDURE procedure_name
+AS
+sql_statement
+GO;
+```
+
+**Execute a Stored Procedure**
+```sql
+EXEC procedure_name;
+```
+
 

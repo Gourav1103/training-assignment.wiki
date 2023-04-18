@@ -1034,3 +1034,56 @@ The most common SQL hosting databases are MS SQL Server, Oracle, MySQL, and MS A
 * MS Access is not well suited for very high-traffic, and not as powerful as MySQL, SQL Server, or Oracle.
 
 
+# Normalization
+
+## What is Normalization?
+
+* Normalization is the process of organizing the data in the database.
+* Normalization is used to minimize the redundancy from a relation or set of relations. It is also used to eliminate undesirable characteristics like Insertion, Update, and Deletion Anomalies.
+* Normalization divides the larger table into smaller and links them using relationships.
+* The normal form is used to reduce redundancy from the database table.
+
+**Why do we need Normalization?**
+
+The main reason for normalizing the relations is removing these anomalies. Failure to eliminate anomalies leads to data redundancy and can cause data integrity and other problems as the database grows. Normalization consists of a series of guidelines that helps to guide you in creating a good database structure.
+
+**Data modification anomalies can be categorized into three types:**
+
+* **Insertion Anomaly:** Insertion Anomaly refers to when one cannot insert a new tuple into a relationship due to lack of data.
+* **Deletion Anomaly:** The delete anomaly refers to the situation where the deletion of data results in the unintended loss of some other important data.
+* **Updatation Anomaly:** The update anomaly is when an update of a single data value requires multiple rows of data to be updated.
+
+## Types of Normal Forms:
+Normalization works through a series of stages called Normal forms. The normal forms apply to individual relations. The relation is said to be in particular normal form if it satisfies constraints.
+
+<table class="alt">
+<tbody><tr>
+<th>Normal Form</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>1NF</td>
+<td>A relation is in 1NF if it contains an atomic value.</td>
+</tr>
+<tr>
+<td>2NF</td>
+<td>A relation will be in 2NF if it is in 1NF and all non-key attributes are fully functional dependent on the primary key.</td>
+</tr>
+<tr>
+<td>3NF</td>
+<td>A relation will be in 3NF if it is in 2NF and no transition dependency exists.</td>
+</tr>
+<tr>
+<td>BCNF</td>
+<td>A stronger definition of 3NF is known as Boyce Codd's normal form.</td>
+</tr>
+<tr>
+<td>4NF</td>
+<td>A relation will be in 4NF if it is in Boyce Codd's normal form and has no multi-valued dependency.</td>
+</tr>
+<tr>
+<td>5NF</td>
+<td>A relation is in 5NF. If it is in 4NF and does not contain any join dependency, joining should be lossless.</td>
+</tr>
+</tbody></table>
+

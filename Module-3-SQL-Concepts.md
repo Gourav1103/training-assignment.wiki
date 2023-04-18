@@ -667,4 +667,309 @@ GO;
 EXEC procedure_name;
 ```
 
+# SQL Database
+
+## SQL Create Database
+
+The **CREATE DATABASE** statement is used to create a new SQL database.
+
+**Syntax**
+```sql
+CREATE DATABASE databasename;
+```
+
+## SQL Drop Database
+
+The **DROP DATABASE** statement is used to drop an existing SQL database.
+
+**Syntax**
+```sql
+DROP DATABASE databasename;
+```
+
+## SQL Create Table
+
+The **CREATE TABLE** statement is used to create a new table in a database.
+
+**Syntax**
+```sql
+CREATE TABLE table_name (
+    column1 datatype,
+    column2 datatype,
+    column3 datatype,
+   ....
+);
+```
+
+## SQL Drop Table
+
+The **DROP TABLE** statement is used to drop an existing table in a database.
+
+**Syntax**
+```sql
+DROP TABLE table_name;
+```
+
+## SQL Alter Table
+
+* The **ALTER TABLE** statement is used to add, delete, or modify columns in an existing table.
+* The **ALTER TABLE** statement is also used to add and drop various constraints on an existing table.
+
+**ALTER TABLE - ADD Column**
+
+To add a column in a table, use the following syntax:
+```sql
+ALTER TABLE table_name
+ADD column_name datatype;
+```
+
+## SQL Constraints
+
+SQL constraints are used to specify rules for data in a table.
+
+**SQL Create Constraints**
+
+Constraints can be specified when the table is created with the CREATE TABLE statement, or after the table is created with the ALTER TABLE statement.
+
+**Syntax**
+```sql
+CREATE TABLE table_name (
+    column1 datatype constraint,
+    column2 datatype constraint,
+    column3 datatype constraint,
+    ....
+);
+
+```
+
+Constraints are used to limit the type of data that can go into a table. This ensures the accuracy and reliability of the data in the table. If there is any violation between the constraint and the data action, the action is aborted.
+
+Constraints can be column level or table level. Column level constraints apply to a column, and table level constraints apply to the whole table.
+
+The following constraints are commonly used in SQL:
+
+* **NOT NULL** - Ensures that a column cannot have a NULL value
+* **UNIQUE** - Ensures that all values in a column are different
+* **PRIMARY KEY** - A combination of a NOT NULL and UNIQUE. Uniquely identifies each row in a table
+* **FOREIGN KEY** - Prevents actions that would destroy links between tables
+* **CHECK** - Ensures that the values in a column satisfies a specific condition
+* **DEFAULT** - Sets a default value for a column if no value is specified
+* **CREATE INDEX** - Used to create and retrieve data from the database very quickly
+
+## SQL NOT NULL Constraints
+
+By default, a column can hold NULL values.
+
+* The **NOT NULL** constraint enforces a column to NOT accept NULL values.
+
+* This enforces a field to always contain a value, which means that you cannot insert a new record, or update a record without adding a value to this field.
+
+**SQL NOT NULL on CREATE TABLE**
+The following SQL ensures that the "ID", "LastName", and "FirstName" columns will NOT accept NULL values when the "Persons" table is created:
+```sql
+CREATE TABLE Persons (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255) NOT NULL,
+    Age int
+);
+```
+
+## SQL UNIQUE Constraints
+
+* The **UNIQUE** constraint ensures that all values in a column are different.
+
+* Both the **UNIQUE** and **PRIMARY KEY** constraints provide a guarantee for uniqueness for a column or set of columns.
+
+* A **PRIMARY KEY** constraint automatically has a UNIQUE constraint.
+
+* However, you can have many UNIQUE constraints per table, but only one PRIMARY KEY constraint per table.
+
+**Example MYSQL**
+```sql
+CREATE TABLE Persons (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int,
+    UNIQUE (ID)
+);
+```
+
+## SQL PRIMARY KEY Constraints
+
+* The **PRIMARY KEY** constraint uniquely identifies each record in a table.
+
+* Primary keys must contain UNIQUE values, and cannot contain NULL values.
+
+* A table can have only ONE primary key; and in the table, this primary key can consist of single or multiple columns (fields).
+
+**Primary Key on Create table**
+
+The following SQL creates a **PRIMARY KEY** on the "ID" column when the "Persons" table is created:
+
+Example MYSQL
+```sql
+CREATE TABLE Persons (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int,
+    PRIMARY KEY (ID)
+);
+```
+
+## SQL FORIEGN KEY Constraints
+
+* The **FOREIGN KEY** constraint is used to prevent actions that would destroy links between tables.
+
+* A **FOREIGN KEY** is a field (or collection of fields) in one table, that refers to the **PRIMARY KEY** in another table.
+
+* The table with the foreign key is called the child table, and the table with the primary key is called the referenced or parent table.
+
+Look at the two tables:
+
+**Persons Table**
+<html>
+<table class="ws-table-all notranslate">
+  <tbody><tr>
+    <th>PersonID</th>
+    <th>LastName</th>
+    <th>FirstName</th>
+    <th>Age</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>Hansen</td>
+    <td>Ola</td>
+    <td>30</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Svendson</td>
+    <td>Tove</td>
+    <td>23</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Pettersen</td>
+    <td>Kari</td>
+    <td>20</td>
+  </tr>
+</tbody></table>
+</html>
+
+**Orders Table**
+
+<html>
+<table class="ws-table-all notranslate" style="width:50%">
+  <tbody><tr>
+    <th>OrderID</th>
+    <th>OrderNumber</th>
+    <th>PersonID</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>77895</td>
+    <td>3</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>44678</td>
+    <td>3</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>22456</td>
+    <td>2</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>24562</td>
+    <td>1</td>
+  </tr>
+</tbody>
+</table>
+</html>
+
+
+The "PersonID" column in the "Persons" table is the **PRIMARY KEY** in the "Persons" table.
+
+The "PersonID" column in the "Orders" table is a **FOREIGN KEY** in the "Orders" table.
+
+The **FOREIGN KEY** constraint prevents invalid data from being inserted into the foreign key column, because it has to be one of the values contained in the parent table.
+
+
+**Foreign Key on Create table**
+
+The following SQL creates a **FOREIGN KEY** on the "PersonID" column when the "Orders" table is created:
+
+**Example MYSQL**
+```sql
+CREATE TABLE Orders (
+    OrderID int NOT NULL,
+    OrderNumber int NOT NULL,
+    PersonID int,
+    PRIMARY KEY (OrderID),
+    FOREIGN KEY (PersonID) REFERENCES Persons(PersonID)
+);
+```
+
+## SQL CHECK Constraints
+
+* The CHECK constraint is used to limit the value range that can be placed in a column.
+
+* If you define a CHECK constraint on a column it will allow only certain values for this column.
+
+* If you define a CHECK constraint on a table it can limit the values in certain columns based on values in other columns in the row.
+
+**CHECK on Create table**
+
+The following SQL creates a **CHECK** constraint on the "Age" column when the "Persons" table is created. The CHECK constraint ensures that the age of a person must be 18, or older:
+
+**Example MYSQL**
+```sql
+CREATE TABLE Persons (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int,
+    CHECK (Age>=18)
+);
+```
+
+## SQL DEFAULT Contraints
+
+* The **DEFAULT** constraint is used to set a default value for a column.
+
+* The default value will be added to all new records, if no other value is specified.
+
+**DEFAULT in Create table**
+
+The following SQL sets a DEFAULT value for the "City" column when the "Persons" table is created:
+```sql
+CREATE TABLE Persons (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int,
+    City varchar(255) DEFAULT 'Sandnes'
+);
+```
+
+## SQL INDEX Statement 
+
+The **CREATE INDEX** statement is used to create indexes in tables.
+
+Indexes are used to retrieve data from the database more quickly than otherwise. The users cannot see the indexes, they are just used to speed up searches/queries.
+
+**CREATE INDEX Syntax**
+
+Creates an index on a table. Duplicate values are allowed:
+```sql
+CREATE INDEX index_name
+ON table_name (column1, column2, ...);
+```
+
+
 

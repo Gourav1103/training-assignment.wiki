@@ -163,7 +163,7 @@ double -> float -> long -> int -> char -> short -> byte
 
 ## Declarations and Access Control in Java
 
-In Java, creating a variable is also referred to as declaring a variable. To create a variable in Java, you must specify its type and name. This blog will talk about how declaration in Java works and the steps to create (declare) a variable and its different types such as Local variables, Instance variables. We will also learn constructors, Java access modifiers.
+In Java, creating a variable is also referred to as declaring a variable. To create a variable in Java, you must specify its type and name. 
 
 **Source File Declaration:**
 

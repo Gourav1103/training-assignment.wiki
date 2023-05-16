@@ -140,10 +140,99 @@ Its use consists in navigating the JSON structure to the desired level and inser
     "address" : "Bapat Square, 120",
     "country" : "India",
     "number" : "xxxx-xxxx-xx",
-    "dob" : " "
+    "dob" : "11/02/1999"
+  }
+}
+}
+```
+
+### remove operation
+
+It used to remove fields or objects from a JSON.
+Its use consists in navigating the input JSON structure to the desired level and informing the field to be removed.
+
+**Input JSON**
+```JSON
+{
+  "Customer": {
+    "name": "Gourav",
+    "email": "gr@email.com",
+    "password": "xyz"
   }
 }
 ```
+**JSON Spec**
+```
+[
+  {
+    "operation": "remove",
+    "spec": {
+      "Customer": {
+        "password": ""
+      }
+    }
+  }
+]
+```
+**JSON Output**
+```JSON
+{
+  "Customer" : {
+    "name" : "Gourav",
+    "email" : "gr@email.com"
+  }
+}
+```
+The field to be removed must always be assigned to an empty String, otherwise there will be an error in the transformation and it will not occur.
+
+### sort operations
+
+It used to sort fields and objects in a JSON in alphabetical order.
+
+**Input JSON**
+
+```JSON
+{
+  "Person": {
+    "name": "Gourav",
+    "email": "gr@email.com",
+    "dob": "12/02.2003",
+    "city": "Indore",
+    "county": "India",
+    "City": "Indore"
+  }
+}
+```
+
+**JSON Spec**
+```
+[
+  {
+    "operation": "sort"
+  }
+]
+```
+
+**Output JSON**
+```JSON
+{
+  "Person" : {
+    "City" : "Indore",
+    "city" : "Indore",
+    "county" : "India",
+    "dob" : "12/02.2003",
+    "email" : "gr@email.com",
+    "name" : "Gourav"
+  }
+}
+```
+
+
+
+
+
+
+
 
 
 

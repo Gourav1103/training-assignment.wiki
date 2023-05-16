@@ -1,4 +1,4 @@
-# JOLT
+# Jolt
 Jolt (JsOn Language for Transform) is a transformation library, written in Java that allows a developer to convert one JSON structure to another. Jolt provides a set of transformation types, each with their own DSL (called specifications), that define the new structure for outgoing JSON data.
 
 ## Why Jolt?
@@ -36,8 +36,8 @@ Where:
 ## Operations 
 
 There are several types of operation:-
-* **Shift**
-* **Default**
+* **shift**
+* **default**
 * **remove**
 * **sort**
 * **cardinality**
@@ -103,7 +103,7 @@ With `"name":"Person.fullName"` we take the value of the field name and throw it
 ### default operation
 
 It is used to add new fields or objects in a JSON if they don't already exist.
-Its use consists in navigating the JSON structure to the desired level and inserting the field or object with its respective value.
+
 
 **Input JSON**
 
@@ -148,8 +148,7 @@ Its use consists in navigating the JSON structure to the desired level and inser
 
 ### remove operation
 
-It used to remove fields or objects from a JSON.
-Its use consists in navigating the input JSON structure to the desired level and informing the field to be removed.
+* It used to remove fields or objects from a JSON.
 
 **Input JSON**
 ```JSON
@@ -174,6 +173,8 @@ Its use consists in navigating the input JSON structure to the desired level and
   }
 ]
 ```
+The field to be removed must always be assigned to an empty String, otherwise there will be an error in the transformation and it will not occur.
+
 **JSON Output**
 ```JSON
 {
@@ -183,7 +184,7 @@ Its use consists in navigating the input JSON structure to the desired level and
   }
 }
 ```
-The field to be removed must always be assigned to an empty String, otherwise there will be an error in the transformation and it will not occur.
+
 
 ### sort operations
 
@@ -213,6 +214,8 @@ It used to sort fields and objects in a JSON in alphabetical order.
 ]
 ```
 
+For the operation sort, we don't need to define the "spec" object that we always use together with the "operation" field.
+
 **Output JSON**
 ```JSON
 {
@@ -227,8 +230,96 @@ It used to sort fields and objects in a JSON in alphabetical order.
 }
 ```
 
+### cardinality
 
+* It used to transform simple fields and objects into lists of objects and vice-versa.
+* When we transform a list of objects to a simple field or object, only the first element of the list will be considered.
 
+Transform Objects in to List of objects
+
+**Input JSON**
+
+```JSON
+{
+  "Person": {
+    "name": "Gourav",
+    "email": "g@gmail.com",
+    "dob": "11/01/2001",
+    "city": "Indore"
+  }
+}
+```
+
+**JSON Spec**
+
+```
+[
+  {
+    "operation": "cardinality",
+    "spec": {
+      "Person": "MANY"
+    }
+  }
+]
+```
+
+**Output JSON**
+
+```JSON
+{
+  "Person" : [ {
+    "name" : "Gourav",
+    "email" : "g@gmail.com",
+    "dob" : "11/01/2001",
+    "city" : "Indore"
+  } ]
+}
+```
+
+Transform List of object in to object
+
+**Input JSON** 
+```JSON
+{
+  "Person": [
+    {
+      "name": "Gourav",
+      "email": "g@gmail.com",
+      "dob": "11/01/2001",
+      "city": "Indore"
+    },
+    {
+      "name": "Niharika",
+      "email": "niha@gmail.com",
+      "dob": "13/02/2001",
+      "city": "Indore"
+    }
+  ]
+}
+```
+
+**JSON Spec**
+```
+[
+  {
+    "operation": "cardinality",
+    "spec": {
+      "Person": "ONE"
+    }
+  }
+]
+```
+**Output JSON**
+```JSON
+{
+  "Person" : {
+    "name" : "Gourav",
+    "email" : "g@gmail.com",
+    "dob" : "11/01/2001",
+    "city" : "Indore"
+  }
+}
+```
 
 
 

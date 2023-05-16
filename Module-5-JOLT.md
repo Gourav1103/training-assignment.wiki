@@ -328,12 +328,12 @@ Transform List of object in to object
 
 ## Wildcards
 
-1. &
-1. *
-1. @
-1. #
-1. $
-1. |
+*  &
+*  Asterislk 
+*  @
+*  Hash
+*  $
+*  |
 
 **LHS (Left Hand Side)**
 Used to reference the left side of the transformation.

@@ -504,6 +504,47 @@ Using the wildcard * next to & means that for each field that * finds, & will ke
   "Product" : [ "price", "number" ]
 }
 ```
+### | (pipe)
+
+* It allows referencing multiple fields or objects of an input JSON so that, regardless of the name of the field or object, its value is allocated to the same destination in the output JSON.
+* It is used in LHS.
+* It is used in shift operation.
+
+**Example**
+**Input JSON**
+```JSON
+{
+  "Product": {
+    "price": "20",
+    "ProductNumber": "1234",
+    "ItemNumber": "1"
+  }
+}
+```
+
+**Transformation**
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "Product": {
+        "ItemNumber|ProductNumber": "Product.Ids",
+        "price": "Product.&"
+      }
+    }
+  }
+]
+```
+**Output JSON**
+```JSON
+{
+  "Product" : {
+    "Ids" : [ "1", "1234" ],
+    "price" : "20"
+  }
+}
+```
 
 
 

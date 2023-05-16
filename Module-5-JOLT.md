@@ -11,10 +11,9 @@ After Jolt, only the Jolt specification file (in JSON format) needs to be writte
 Input JSON -> spec.json -> JSON Output
 
 ## Advantages 
-1. Used Declarative transformation 
-2. Lightweight and standalone
-3. Easy-to-learn and used
-4. Flexibility
+1. **Used Declarative transformation:** JOLT uses a declarative specification language to define the transformation rules. Instead of writing complex procedural code, you provide a set of transformation specifications that describe how the input JSON should be transformed into the desired output JSON. 
+2. **Lightweight and Standalone:** JOLT is a lightweight library that can be easily incorporated into your application without introducing heavy dependencies 
+3. Easy-to-learn and Used
 
 ## Disadvantages
 1. Jolt is not "stream" based, so if you have a very large Json document to transform you need to have enough memory to hold it.
@@ -52,7 +51,7 @@ There are several types of operation:-
 
 ### shift operation
 
-It is used to change the structure of JSON 
+It is used to rearrange and transform JSON data. It allows you to map fields from the input JSON to different locations in the output JSON, effectively shifting or reorganizing the data.
 
 **Example:**
 

@@ -13,7 +13,7 @@ Input JSON -> spec.json -> JSON Output
 ## Advantages 
 1. **Used Declarative transformation:** JOLT uses a declarative specification language to define the transformation rules. Instead of writing complex procedural code, you provide a set of transformation specifications that describe how the input JSON should be transformed into the desired output JSON. 
 2. **Lightweight and Standalone:** JOLT is a lightweight library that can be easily incorporated into your application without introducing heavy dependencies 
-3. Easy-to-learn and Used
+3. **Easy-to-learn and Used**
 
 ## Disadvantages
 1. Jolt is not "stream" based, so if you have a very large Json document to transform you need to have enough memory to hold it.
@@ -464,6 +464,48 @@ Using the wildcard * next to & means that for each field that * finds, & will ke
   }
 }
 ```
+
+### $
+
+* References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
+* It is used in LHS.
+* It is used in shift operation.
+
+**Example**
+**Input JSON**
+
+```JSON
+{
+  "Product": {
+    "price": "20",
+    "number": "1234"
+  }
+}
+```
+**Transformation**
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "Product": {
+        "*": {
+          "$": "Product[]"
+        }
+      }
+    }
+  }
+]
+```
+**Output JSON**
+
+```JSON
+{
+  "Product" : [ "price", "number" ]
+}
+```
+
+
 
 
 

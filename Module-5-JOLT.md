@@ -11,8 +11,14 @@ After Jolt, only the Jolt specification file (in JSON format) needs to be writte
 Input JSON -> spec.json -> JSON Output
 
 ## Advantages 
+1. Used Declarative transformation 
+2. Lightweight and standalone
+3. Easy-to-learn and used
+4. Flexibility
 
 ## Disadvantages
+1. Jolt is not "stream" based, so if you have a very large Json document to transform you need to have enough memory to hold it.
+2. The transform process will create and discard a lot of objects, so the garbage collector will have work to do.
 
 ## Basic Structure
 
@@ -63,7 +69,7 @@ It is used to change the structure of JSON
   }
 }
 ```
-**JSON Spec**
+**Transformation**
 
 ```
 [
@@ -118,7 +124,7 @@ It is used to add new fields or objects in a JSON if they don't already exist.
   }
 }
 ```
-**JSON Spec**
+**Transformation**
 ```
 [
   {
@@ -160,7 +166,7 @@ It is used to add new fields or objects in a JSON if they don't already exist.
   }
 }
 ```
-**JSON Spec**
+**Transformation**
 ```
 [
   {
@@ -205,7 +211,7 @@ It used to sort fields and objects in a JSON in alphabetical order.
 }
 ```
 
-**JSON Spec**
+**Transformation**
 ```
 [
   {
@@ -250,7 +256,7 @@ Transform Objects in to List of objects
 }
 ```
 
-**JSON Spec**
+**Transformation**
 
 ```
 [
@@ -298,7 +304,7 @@ Transform List of object in to object
 }
 ```
 
-**JSON Spec**
+**Transformation**
 ```
 [
   {
@@ -320,6 +326,147 @@ Transform List of object in to object
   }
 }
 ```
+
+## Wildcards
+
+1. &
+1. *
+1. @
+1. #
+1. $
+1. |
+
+**LHS (Left Hand Side)**
+Used to reference the left side of the transformation.
+
+**RHS (Right Hand Side)**
+Used to reference the right side of the transformation.
+
+That is, all JSON content that is before : (colon) will be our LHS and what is after : (colon) will be our RHS.
+
+### & (ampersand)
+* It uses the content of what is declared in the LHS to compose the structure of the output JSON, without the need to make this content explicit in the transformation. 
+* This wildcard is based on the navigation made during the transformation.
+* It is used in RHS. 
+* It is used in Shift operation.
+
+**Input JSON**
+
+``` JSON
+{
+  "Person": {
+    "name": "Gourav",
+    "age": "19"
+  }
+}
+```
+
+**Transformation**
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "Person": {
+        "name": "Person.&",
+        "Age": "Person.&"
+      }
+    }
+  }
+]
+```
+
+**Output JSON**
+```JSON
+{
+  "Person" : {
+    "name" : "Gourav"
+  }
+}
+```
+
+### * (asterisk)
+**References all fields and objects in a JSON without having to make their names explicit in the transformation.**
+**It is used in LHS**
+**It is used in shift, remove, cardinality, modify-default-beta and modify-overwrite-beta operations**
+
+**Input JSON**
+
+```JSON
+{
+  "Person": {
+    "name": "Gourav",
+    "age": "19",
+    "city": "Indore",
+    "country": "India"
+  }
+}
+```
+**Transformation**
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "Person": {
+        "*": "Person.&",
+        "age": "Person.Age"
+      }
+    }
+  }
+]
+```
+**Output JSON**
+```JSON
+{
+  "Person" : {
+    "name" : "Gourav",
+    "Age" : "19",
+    "city" : "Indore",
+    "country" : "India"
+  }
+}
+```
+
+In the line "*": "Person. &", we are taking any content that exists in the input JSON and placing it in an object named "Person" keeping the entire structure of whatever that content is. As for the "age" field, we are taking its value and assigning it to a field named "Age" also within the "Person" object.
+
+Using the wildcard * next to & means that for each field that * finds, & will keep its name and value. This combined use of wildcards is very useful as it allows us to manipulate a JSON without the need to know and declare its content.
+
+### @ 
+* References the value of a field or object contained in the input JSON, but has different effects depending on its usage.
+* It is used in both LHS and RHS based on the operation.
+* It is used in shift, modify-default-beta and modify-overwrite-beta operations
+
+**Example for shift operation:**
+**Input JSON**
+```JSON
+  {
+  "key": "Gourav",
+  "value": "Rana"
+}
+```
+**Tranformation**
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "value": "person.@(1,key)"
+    }
+  }
+]
+```
+
+**Output JSON**
+``` JSON
+{
+  "person" : {
+    "Gourav" : "Rana"
+  }
+}
+```
+
+
 
 
 

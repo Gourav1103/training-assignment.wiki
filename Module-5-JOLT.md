@@ -19,7 +19,7 @@ Input JSON -> spec.json -> JSON Output
 
 
 ## Disadvantages
-1. Jolt is not "stream" based, so if you have a very large Json document to transform you need to have enough memory to hold it.
+1. Jolt is not "stream" based, so if we have a very large Json document to transform we need to have enough memory to hold it.
 2. The transform process will create and discard a lot of objects, so the garbage collector will have work to do.
 
 ## Basic Structure
@@ -475,6 +475,54 @@ Using the wildcard * next to & means that for each field that * finds, & will ke
 ```
 Example for modify-default-beta operation(RHS):
  
+**Input JSON:**
+```JSON
+{
+  "product": {
+    "name": "Product A",
+    "price": 10,
+    "manufacturer": "Company A"
+  }
+}
+```
+**Transformation**
+```JSON
+[
+  {
+    "operation": "modify-default-beta",
+    "spec": {
+      "product": {
+        "company": "@(1,manufacturer)"
+      }
+    }
+  }
+]
+```
+**Output JSON**
+```JSON
+{
+  "product" : {
+    "name" : "Product A",
+    "price" : 10,
+    "manufacturer" : "Company A",
+    "company" : "Company A"
+  }
+}
+```
+
+Example of modify-overwrite-beta:
+
+**Input JSON**
+```JSON
+{
+  "product": {
+    "name": "Product A",
+    "price": 10,
+    "manufacturer": "Company A"
+  }
+}
+```
+
 
 
 

@@ -653,7 +653,53 @@ Output JSON
   }
 }
 ```
- 
+ Example of # used in RHS
+**Input JSON**
+``` JSON
+{
+  "products": [
+    {
+      "name": "Product A",
+      "price": 10
+    },
+    {
+      "name": "Product B",
+      "price": 30
+    }
+  ]
+}
+```
+
+**Transformation**
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "products": {
+        "*": {
+          "name": "products[#2].&",
+          "price": "products[#2].cost"
+        }
+      }
+    }
+  }
+]
+```
+
+**Output JSON**
+```JSON
+{
+  "products" : [ {
+    "name" : "Product A",
+    "cost" : 10
+  }, {
+    "name" : "Product B",
+    "cost" : 30
+  } ]
+}
+```
+
 
 
 

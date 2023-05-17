@@ -15,6 +15,7 @@ Input JSON -> spec.json -> JSON Output
 2. **Lightweight and Standalone:** JOLT is a lightweight library that can be easily incorporated into your application without introducing heavy dependencies 
 3. **Easy-to-learn and Used**
 
+
 ## Disadvantages
 1. Jolt is not "stream" based, so if you have a very large Json document to transform you need to have enough memory to hold it.
 2. The transform process will create and discard a lot of objects, so the garbage collector will have work to do.
@@ -436,12 +437,16 @@ Using the wildcard * next to & means that for each field that * finds, & will ke
 * It is used in both LHS and RHS based on the operation.
 * It is used in shift, modify-default-beta and modify-overwrite-beta operations
 
-**Example for shift operation:**
+**Example for shift operation:(LHS and RHS)**
 **Input JSON**
 ```JSON
-  {
-  "key": "Gourav",
-  "value": "Rana"
+ {
+  "Product": {
+    "price": "20",
+    "number": "1234",
+    "company": "company A",
+    "manufacture": "company B"
+  }
 }
 ```
 **Tranformation**
@@ -450,7 +455,9 @@ Using the wildcard * next to & means that for each field that * finds, & will ke
   {
     "operation": "shift",
     "spec": {
-      "value": "person.@(1,key)"
+      "Product": {
+        "@(0,company)": "Product.@(0,manufacture)"
+      }
     }
   }
 ]
@@ -459,11 +466,17 @@ Using the wildcard * next to & means that for each field that * finds, & will ke
 **Output JSON**
 ``` JSON
 {
-  "person" : {
-    "Gourav" : "Rana"
+  "Product" : {
+    "company B" : "company A"
   }
 }
 ```
+Example for modify-default-beta operation(RHS):
+ 
+
+
+
+
 
 ### $
 

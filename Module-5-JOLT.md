@@ -332,9 +332,9 @@ Transform List of object in to object
 ## Wildcards
 
 *  &
-*  Asterislk 
+*  Asterisk (*) 
 *  @
-*  Hash
+*  Hash (#)
 *  $
 *  |
 
@@ -560,6 +560,7 @@ Example for modify-default-beta operation(RHS):
   }
 }
 ```
+
 
 
 

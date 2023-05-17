@@ -608,10 +608,52 @@ Example of modify-overwrite-beta:
   }
 }
 ```
+### Hash (#)
+* It is used in both LHS and RHS.
+* In LHS, it has the function of entering values ​​manually in the output JSON.
+* In RHS, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.
+* It is used in shift operation.
 
+Example of # used in LHS
 
+**Input JSON**
+```JSON
+{
+  "product": {
+    "name": "Product A",
+    "price": 10,
+    "manufacturer": "Company A"
+  }
+}
+```
 
+**Tranformation**
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "product": {
+        "*": "product.&",
+        "#1": "product.itemnumber"
+      }
+    }
+  }
+]
+```
 
+Output JSON
+```JSON
+{
+  "product" : {
+    "itemnumber" : "1",
+    "name" : "Product A",
+    "price" : 10,
+    "manufacturer" : "Company A"
+  }
+}
+```
+ 
 
 
 

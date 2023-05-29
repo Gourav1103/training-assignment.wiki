@@ -653,7 +653,8 @@ Output JSON
   }
 }
 ```
- Example of # used in RHS
+**Example of # used in RHS**
+
 **Input JSON**
 ``` JSON
 {
@@ -699,6 +700,46 @@ Output JSON
   } ]
 }
 ```
+
+## modify-overwrite-beta operation
+
+* It allows using predefined functions at 'jolt' to change values and even the type of elements. 
+* Functions include basic string and mathematic operations (toLower, toUpper, concat, min / max / abs, toInteger, toDouble, toInt, and can be applied to the origin JSON values.
+
+**Example**
+
+**Input JSON**
+```json
+{
+  "name": "gourav",
+  "age": "17"
+}
+```
+
+**Transformation**
+```json
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "*": "=split('',@(1,&))",
+      "id": "345"
+    }
+  }
+]
+```
+
+**Output JSON**
+```json
+{
+  "name" : [ "g", "o", "u", "r", "a", "v" ],
+  "age" : [ "1", "7" ],
+  "id" : [ "3", "4", "5" ]
+}
+```
+
+
+
 
 
 
